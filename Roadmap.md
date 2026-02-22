@@ -11,8 +11,11 @@
 | 5 | v0.5 | :white_check_mark: Complete | Export & Polish: PNG/SVG/CSV export, shortcuts, themes |
 | Backlog | - | :white_check_mark: Complete | Rotation, vertex editing, annotations |
 | **6** | **v1.0** | :white_check_mark: **Complete** | **Visual Polish & Public Release** |
-| **7** | **v1.1** | :construction: **Planned** | **CAD Precision & Constraints** |
-| 8 | v2.0+ | :crystal_ball: Future | Advanced Features |
+| **7** | **v1.1** | :construction: **In Progress** | **CAD Precision & Constraints** |
+| 8 | v1.2 | :clipboard: Planned | Location, Climate & Planting Calendar |
+| 9 | v1.3 | :clipboard: Planned | Seed Inventory & Propagation Planning |
+| 10 | v1.4 | :clipboard: Planned | Companion Planting & Crop Rotation |
+| 11 | v2.0+ | :crystal_ball: Future | Advanced Features |
 
 ---
 
@@ -132,100 +135,126 @@
 
 ## Phase 7: CAD Precision & Constraints (v1.1) :construction:
 
-**Goal**: Full 2D geometric constraint system with numeric precision input, construction aids, and pattern placement — bringing FreeCAD Sketcher-level precision to garden planning.
+**Goal**: Full 2D geometric constraint system with numeric precision input, construction aids, and pattern placement -- bringing FreeCAD Sketcher-level precision to garden planning.
 
 **Ref**: [GitHub Issue #60](https://github.com/cofade/open-garden-planner/issues/60)
 
-### Must Have
-
-| ID | User Story | Status |
-|----|------------|--------|
-| US-7.1 | Measure tool snap to object anchors (centers + edges) | |
-| US-7.2 | Distance constraint data model & solver | |
-| US-7.3 | Distance constraint tool (dedicated toolbar tool) | |
-| US-7.4 | Dimension line visualization (FreeCAD-style, toggleable) | |
-| US-7.5 | Constraint solver drag integration (chain propagation) | |
-| US-7.6 | Constraints manager panel | |
-| US-7.7 | Numeric position input (editable X, Y in properties) | |
-| US-7.8 | Numeric dimension input (editable width/height/radius) | |
-
-### Should Have
-
-| ID | User Story | Status |
-|----|------------|--------|
-| US-7.9 | Horizontal/Vertical alignment constraints | |
-| US-7.10 | Angle constraints | |
-| US-7.11 | Symmetry constraints | |
-| US-7.12 | Construction geometry (helper lines, not in exports) | |
-| US-7.13 | Draggable guide lines | |
-
-### Could Have
-
-| ID | User Story | Status |
-|----|------------|--------|
-| US-7.14 | Linear array placement | |
-| US-7.15 | Grid array placement | |
-| US-7.16 | Circular array placement | |
-
-### User Story Details
-
-#### US-7.1: Measure Tool Snap to Object Anchors
-Enhance the measure tool to snap to object center points and edge midpoints when clicking near objects, enabling precise object-to-object distance measurement.
-
-#### US-7.2: Distance Constraint Data Model & Solver
-Implement the constraint data model and iterative position-based constraint solver (Gauss-Seidel relaxation) that resolves constraint chains. Supports pinned items, chain propagation, and over-constrained detection.
-
-#### US-7.3: Distance Constraint Tool
-Dedicated toolbar tool (shortcut: K) for creating distance constraints between two objects. Workflow: click object A, select anchor, click object B, select anchor, enter target distance.
-
-#### US-7.4: Dimension Line Visualization
-FreeCAD-style dimension annotations with witness lines, arrowheads, and distance text. Satisfied constraints shown in blue/green, violated in red. Toggleable via View menu.
-
-#### US-7.5: Constraint Solver Drag Integration
-Wire the solver into the drag system so moving a constrained object propagates through the chain in real-time. Includes save/load support and undo/redo for constraint-propagated moves.
-
-#### US-7.6: Constraints Manager Panel
-Dedicated sidebar panel listing all constraints with status, edit, and delete — like FreeCAD's "Randbedingungen" panel.
-
-#### US-7.7: Numeric Position Input
-Editable X, Y coordinate fields in the properties panel for precise object positioning by typing exact values.
-
-#### US-7.8: Numeric Dimension Input
-Editable width/height/radius fields in the properties panel for precise resizing.
-
-#### US-7.9: Horizontal/Vertical Alignment Constraints
-Constrain two objects to stay on the same horizontal or vertical line.
-
-#### US-7.10: Angle Constraints
-Fix the angle between three objects (vertex at middle object). Common presets: 90, 45, 60, 120 degrees.
-
-#### US-7.11: Symmetry Constraints
-Mirror objects across a horizontal or vertical axis, maintaining symmetric positions.
-
-#### US-7.12: Construction Geometry
-Helper lines/circles that guide placement but don't appear in exports or prints (like FreeCAD's blue construction lines).
-
-#### US-7.13: Draggable Guide Lines
-Horizontal/vertical guide lines draggable from rulers for alignment reference, with object snapping support.
-
-#### US-7.14-7.16: Array Placement
-Place copies of objects in linear, grid, or circular patterns with exact spacing. Useful for planting rows, fence posts, and decorative arrangements.
+| ID | User Story | Priority | Status |
+|----|------------|----------|--------|
+| US-7.1 | Measure tool snap to object anchors (centers + edges) | Must | :white_check_mark: |
+| US-7.2 | Distance constraint data model & solver | Must | :white_check_mark: |
+| US-7.3 | Distance constraint tool (dedicated toolbar tool) | Must | :white_check_mark: |
+| US-7.4 | Dimension line visualization (FreeCAD-style, toggleable) | Must | :white_check_mark: |
+| US-7.5 | Constraint solver drag integration (chain propagation) | Must | :white_check_mark: |
+| US-7.6 | Constraints manager panel | Must | :white_check_mark: |
+| US-7.7 | Numeric position input (editable X, Y in properties) | Must | :white_check_mark: |
+| US-7.8 | Numeric dimension input (editable width/height/radius) | Must | :white_check_mark: |
+| US-7.9 | Horizontal/Vertical alignment constraints | Should | :white_check_mark: |
+| US-7.10 | Angle constraints | Should | |
+| US-7.11 | Symmetry constraints | Should | |
+| US-7.12 | Construction geometry (helper lines, not in exports) | Should | |
+| US-7.13 | Draggable guide lines | Should | |
+| US-7.14 | Linear array placement | Could | |
+| US-7.15 | Grid array placement | Could | |
+| US-7.16 | Circular array placement | Could | |
+| US-7.17 | Coincident constraint (merge two anchor points) | Should | |
+| US-7.18 | Parallel constraint (two edges stay parallel) | Could | |
+| US-7.19 | Perpendicular constraint (two edges at 90 degrees) | Could | |
+| US-7.20 | Equal size constraint (same radius/width/height) | Could | |
+| US-7.21 | Fix in place / Block constraint | Could | |
+| US-7.22 | Horizontal/Vertical distance constraints (1D) | Could | |
+| US-7.23 | FreeCAD-style constraint toolbar + full SVG icon set | Must | :white_check_mark: |
 
 ---
 
-## Phase 8: Advanced Features (Future, v2.0+) :crystal_ball:
+## Phase 8: Location, Climate & Planting Calendar (v1.2) :clipboard:
 
-Future enhancements beyond v1.1:
+**Goal**: Enable location-aware planting schedules with a dashboard showing what to do today/this week/this month.
+
+| ID | User Story | Priority | Status |
+|----|------------|----------|--------|
+| US-8.1 | GPS location & climate zone setup | Must | |
+| US-8.2 | Frost date & hardiness zone API lookup | Must | |
+| US-8.3 | Plant calendar data model | Must | |
+| US-8.4 | Planting calendar view (tab) | Must | |
+| US-8.5 | Dashboard / today view | Must | |
+| US-8.6 | Tab-based main window architecture | Must | |
+
+### Key Features
+- **GPS coordinates** on canvas to determine local climate zone and frost dates
+- **Online API lookup** for frost dates (USDA Frostline, Plantmaps, DWD) with manual fallback
+- **Plant calendar data model** extending `PlantSpeciesData` with sowing/transplant/harvest windows relative to frost dates
+- **Planting Calendar tab** with month-by-month Gantt chart showing indoor sow, direct sow, transplant, and harvest windows
+- **Dashboard** with actionable tasks: "Overdue", "Today", "This Week", "Coming Up"
+- **Tab-based main window** architecture (prerequisite for calendar and seed inventory tabs)
+
+Full user stories and technical details: see [`docs/roadmap.md`](https://github.com/cofade/open-garden-planner/blob/master/docs/roadmap.md)
+
+---
+
+## Phase 9: Seed Inventory & Propagation Planning (v1.3) :clipboard:
+
+**Goal**: Manage seed packets ("Samenbeutel"), track viability, and plan the full propagation cycle from indoor sowing to transplanting.
+
+| ID | User Story | Priority | Status |
+|----|------------|----------|--------|
+| US-9.1 | Seed packet data model | Must | |
+| US-9.2 | Seed viability database | Must | |
+| US-9.3 | Seed inventory management panel | Must | |
+| US-9.4 | Seed inventory tab view | Must | |
+| US-9.5 | Propagation planning (pre-cultivation) | Should | |
+| US-9.6 | Seed-to-plant manual linking | Should | |
+
+### Key Features
+- **Seed packet data model** with extended attributes: species, variety, purchase year, quantity, manufacturer, germination conditions (temp, light/dark, stratification), viability
+- **Seed viability database** (80+ species) with auto-calculated shelf life and status indicators (good/reduced/expired)
+- **Seed inventory panel** with table/card view, color-coded viability, sort/filter, search, reorder indicators
+- **Seed Inventory tab** in main window for quick access with summary statistics
+- **Propagation planning**: full indoor cycle (sowing, germination, pricking out, hardening off, transplanting) with calculated dates
+- **Manual seed-to-plant linking** (does NOT auto-decrement quantity)
+
+Full user stories and technical details: see [`docs/roadmap.md`](https://github.com/cofade/open-garden-planner/blob/master/docs/roadmap.md)
+
+---
+
+## Phase 10: Companion Planting & Crop Rotation (v1.4) :clipboard:
+
+**Goal**: Help gardeners optimize plant placement with companion planting recommendations and multi-year crop rotation tracking.
+
+| ID | User Story | Priority | Status |
+|----|------------|----------|--------|
+| US-10.1 | Companion planting database | Must | |
+| US-10.2 | Companion planting visual warnings | Must | |
+| US-10.3 | Companion planting recommendation panel | Should | |
+| US-10.4 | Whole-plan compatibility check | Should | |
+| US-10.5 | Crop rotation data model | Must | |
+| US-10.6 | Crop rotation recommendations | Should | |
+| US-10.7 | Season management & plan duplication | Could | |
+
+### Key Features
+- **Companion planting database** (60+ species, 200+ relationships) with beneficial/antagonistic classifications and reasons
+- **Visual warnings on canvas**: green glow (good companion), red glow (bad companion) within configurable radius
+- **Recommendation panel** showing good/bad companions for selected plant
+- **Whole-plan compatibility check** with score and conflict list
+- **Crop rotation data model** with plant family + nutrient demand (heavy/medium/light feeder + nitrogen fixer) tracking
+- **Rotation recommendations**: avoid same family for 2-3 years, follow Heavy, Medium, Light, Green Manure cycle
+- **Season management**: duplicate plans for new year, year-layer history per bed, compare view with ghosted previous season
+
+Full user stories and technical details: see [`docs/roadmap.md`](https://github.com/cofade/open-garden-planner/blob/master/docs/roadmap.md)
+
+---
+
+## Phase 11: Advanced Features (Future, v2.0+) :crystal_ball:
+
+Future enhancements beyond v1.4:
 
 - Additional drawing tools (arcs, curves, bezier paths)
 - DXF import/export for CAD interoperability
 - 3D visualization (Qt3D integration)
 - Sun path simulation
 - Plant growth over time visualization
-- Companion planting suggestions
 - Plugin system
 - Community plant library sharing
 - Seasonal view (spring/summer/autumn/winter appearance)
 - Irrigation planning
-- Companion planting matrix
 - Cost estimation

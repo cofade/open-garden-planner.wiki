@@ -11,10 +11,10 @@
 | 5 | v0.5 | :white_check_mark: Complete | Export & Polish: PNG/SVG/CSV export, shortcuts, themes |
 | Backlog | - | :white_check_mark: Complete | Rotation, vertex editing, annotations |
 | **6** | **v1.0** | :white_check_mark: **Complete** | **Visual Polish & Public Release** |
-| **7** | **v1.1** | :construction: **In Progress** | **CAD Precision & Constraints** |
-| 8 | v1.2 | :clipboard: Planned | Location, Climate & Planting Calendar |
-| 9 | v1.3 | :clipboard: Planned | Seed Inventory & Propagation Planning |
-| 10 | v1.4 | :clipboard: Planned | Companion Planting & Crop Rotation |
+| **7** | **v1.0.6+** | :construction: **In Progress** | **CAD Precision & Constraints** |
+| 8 | v1.7+ | :clipboard: Planned | Location, Climate & Planting Calendar |
+| 9 | v1.8+ | :clipboard: Planned | Seed Inventory & Propagation Planning |
+| 10 | v1.9+ | :clipboard: Planned | Companion Planting & Crop Rotation |
 | 11 | v2.0+ | :crystal_ball: Future | Advanced Features |
 
 ---
@@ -133,7 +133,7 @@
 
 ---
 
-## Phase 7: CAD Precision & Constraints (v1.1) :construction:
+## Phase 7: CAD Precision & Constraints (v1.0.6+) :construction:
 
 **Goal**: Full 2D geometric constraint system with numeric precision input, construction aids, and pattern placement -- bringing FreeCAD Sketcher-level precision to garden planning.
 

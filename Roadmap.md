@@ -150,9 +150,9 @@
 | US-7.7 | Numeric position input (editable X, Y in properties) | Must | :white_check_mark: |
 | US-7.8 | Numeric dimension input (editable width/height/radius) | Must | :white_check_mark: |
 | US-7.9 | Horizontal/Vertical alignment constraints | Should | :white_check_mark: |
-| US-7.10 | Angle constraints | Should | |
-| US-7.11 | Symmetry constraints | Should | |
-| US-7.12 | Construction geometry (helper lines, not in exports) | Should | |
+| US-7.10 | Angle constraints | Should | Complete |
+| US-7.11 | Symmetry constraints | Should | Complete |
+| US-7.12 | Construction geometry (helper lines, not in exports) | Should | Complete |
 | US-7.13 | Draggable guide lines | Should | |
 | US-7.14 | Linear array placement | Could | |
 | US-7.15 | Grid array placement | Could | |

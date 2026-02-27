@@ -11,11 +11,12 @@
 | 5 | v0.5 | :white_check_mark: Complete | Export & Polish: PNG/SVG/CSV export, shortcuts, themes |
 | Backlog | - | :white_check_mark: Complete | Rotation, vertex editing, annotations |
 | **6** | **v1.0** | :white_check_mark: **Complete** | **Visual Polish & Public Release** |
-| **7** | **v1.0.6+** | :construction: **In Progress** | **CAD Precision & Constraints** |
+| **7** | **v1.0.6 - v1.6.x** | :white_check_mark: **Complete** | **CAD Precision & Constraints** |
 | 8 | v1.7+ | :clipboard: Planned | Location, Climate & Planting Calendar |
 | 9 | v1.8+ | :clipboard: Planned | Seed Inventory & Propagation Planning |
 | 10 | v1.9+ | :clipboard: Planned | Companion Planting & Crop Rotation |
-| 11 | v2.0+ | :crystal_ball: Future | Advanced Features |
+| 11 | Future | :clipboard: Planned | Infrastructure & App Polish |
+| 12 | v2.0+ | :crystal_ball: Future | Advanced Features |
 
 ---
 
@@ -111,8 +112,6 @@
 
 **Goal**: Transform the application into a visually stunning, professionally polished product ready for its first public release.
 
-**Visual Direction**: Lush illustrated style with organic shapes, rich textures, and depth through shadows.
-
 | ID | User Story | Priority | Status |
 |----|------------|----------|--------|
 | US-6.1 | Rich tileable textures for all materials | Must | :white_check_mark: |
@@ -133,7 +132,7 @@
 
 ---
 
-## Phase 7: CAD Precision & Constraints (v1.0.6+) :construction:
+## Phase 7: CAD Precision & Constraints (v1.0.6 - v1.6.x) :white_check_mark:
 
 **Goal**: Full 2D geometric constraint system with numeric precision input, construction aids, and pattern placement -- bringing FreeCAD Sketcher-level precision to garden planning.
 
@@ -150,24 +149,24 @@
 | US-7.7 | Numeric position input (editable X, Y in properties) | Must | :white_check_mark: |
 | US-7.8 | Numeric dimension input (editable width/height/radius) | Must | :white_check_mark: |
 | US-7.9 | Horizontal/Vertical alignment constraints | Should | :white_check_mark: |
-| US-7.10 | Angle constraints | Should | Complete |
-| US-7.11 | Symmetry constraints | Should | Complete |
-| US-7.12 | Construction geometry (helper lines, not in exports) | Should | Complete |
-| US-7.13 | Draggable guide lines | Should | |
-| US-7.14 | Linear array placement | Could | |
-| US-7.15 | Grid array placement | Could | |
-| US-7.16 | Circular array placement | Could | |
-| US-7.17 | Coincident constraint (merge two anchor points) | Should | |
-| US-7.18 | Parallel constraint (two edges stay parallel) | Could | |
-| US-7.19 | Perpendicular constraint (two edges at 90 degrees) | Could | |
-| US-7.20 | Equal size constraint (same radius/width/height) | Could | |
-| US-7.21 | Fix in place / Block constraint | Could | |
-| US-7.22 | Horizontal/Vertical distance constraints (1D) | Could | |
+| US-7.10 | Angle constraints | Should | :white_check_mark: |
+| US-7.11 | Symmetry constraints | Should | :white_check_mark: |
+| US-7.12 | Construction geometry (helper lines, not in exports) | Should | :white_check_mark: |
+| US-7.13 | Draggable guide lines | Should | :white_check_mark: |
+| US-7.14 | Linear array placement | Could | :white_check_mark: |
+| US-7.15 | Grid array placement | Could | :white_check_mark: |
+| US-7.16 | Circular array placement | Could | :white_check_mark: |
+| US-7.17 | Coincident constraint (merge two anchor points) | Should | :white_check_mark: |
+| US-7.18 | Parallel constraint (two edges stay parallel) | Could | :white_check_mark: |
+| US-7.19 | Perpendicular constraint (two edges at 90 degrees) | Could | :white_check_mark: |
+| US-7.20 | Equal size constraint (same radius/width/height) | Could | :white_check_mark: |
+| US-7.21 | Fix in place / Block constraint | Could | :white_check_mark: |
+| US-7.22 | Horizontal/Vertical distance constraints (1D) | Could | :white_check_mark: |
 | US-7.23 | FreeCAD-style constraint toolbar + full SVG icon set | Must | :white_check_mark: |
 
 ---
 
-## Phase 8: Location, Climate & Planting Calendar (v1.2) :clipboard:
+## Phase 8: Location, Climate & Planting Calendar (v1.7+) :clipboard:
 
 **Goal**: Enable location-aware planting schedules with a dashboard showing what to do today/this week/this month.
 
@@ -192,9 +191,9 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 9: Seed Inventory & Propagation Planning (v1.3) :clipboard:
+## Phase 9: Seed Inventory & Propagation Planning (v1.8+) :clipboard:
 
-**Goal**: Manage seed packets ("Samenbeutel"), track viability, and plan the full propagation cycle from indoor sowing to transplanting.
+**Goal**: Manage seed packets, track viability, and plan the full propagation cycle from indoor sowing to transplanting.
 
 | ID | User Story | Priority | Status |
 |----|------------|----------|--------|
@@ -217,7 +216,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 10: Companion Planting & Crop Rotation (v1.4) :clipboard:
+## Phase 10: Companion Planting & Crop Rotation (v1.9+) :clipboard:
 
 **Goal**: Help gardeners optimize plant placement with companion planting recommendations and multi-year crop rotation tracking.
 
@@ -244,9 +243,34 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 11: Advanced Features (Future, v2.0+) :crystal_ball:
+## Phase 11: Infrastructure & App Polish (Future) :clipboard:
 
-Future enhancements beyond v1.4:
+**Goal**: Cross-cutting improvements to the installer, distribution, and in-app experience.
+
+| ID | User Story | Priority | Status |
+|----|------------|----------|--------|
+| US-11.1 | Auto-update notification & one-click installer download | Should | |
+
+### US-11.1: Auto-Update Notification & One-Click Installer Download
+
+At application startup, silently check GitHub Releases for a newer version. If one is available, show a dismissible notification with a "Download & Install" button. Only active when running from the packaged Windows executable (`sys.frozen`).
+
+**Key acceptance criteria**:
+- Background thread check -- never blocks the main window
+- Compares current version against latest GitHub Release tag via the Releases API
+- Shows release notes excerpt + "Download & Install" / "Skip this version" buttons
+- "Skip version X.Y.Z" preference persisted in QSettings
+- Gracefully handles network errors (timeout, offline) -- silently no-op
+- Uses only stdlib + `urllib` (no extra dependencies)
+- New file: `src/open_garden_planner/services/update_checker.py`
+
+Full technical details: see [`docs/roadmap.md`](https://github.com/cofade/open-garden-planner/blob/master/docs/roadmap.md)
+
+---
+
+## Phase 12: Advanced Features (v2.0+) :crystal_ball:
+
+Future enhancements beyond v1.9:
 
 - Additional drawing tools (arcs, curves, bezier paths)
 - DXF import/export for CAD interoperability

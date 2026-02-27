@@ -13,7 +13,7 @@ Open Garden Planner is an open-source desktop application that combines CAD-like
 
 ## Current Status
 
-Phases 1-6 complete (v1.0). Currently planning **Phase 7: CAD Precision & Constraints** (v1.1).
+Phases 1-7 complete (v1.6.x). Currently planning **Phase 8: Location, Climate & Planting Calendar** (v1.7+).
 
 See the [Roadmap](Roadmap) for full details.
 

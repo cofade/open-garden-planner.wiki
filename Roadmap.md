@@ -12,11 +12,10 @@
 | Backlog | - | :white_check_mark: Complete | Rotation, vertex editing, annotations |
 | **6** | **v1.0** | :white_check_mark: **Complete** | **Visual Polish & Public Release** |
 | **7** | **v1.0.6 - v1.6.x** | :white_check_mark: **Complete** | **CAD Precision & Constraints** |
-| 8 | v1.7+ | :clipboard: Planned | Location, Climate & Planting Calendar |
+| **8** | **v1.7+** | :hammer: **In Progress** | **Location, Climate & Planting Calendar** |
 | 9 | v1.8+ | :clipboard: Planned | Seed Inventory & Propagation Planning |
 | 10 | v1.9+ | :clipboard: Planned | Companion Planting & Crop Rotation |
-| 11 | Future | :clipboard: Planned | Infrastructure & App Polish |
-| 12 | v2.0+ | :crystal_ball: Future | Advanced Features |
+| 11 | v2.0+ | :crystal_ball: Future | Advanced Features |
 
 ---
 
@@ -166,22 +165,24 @@
 
 ---
 
-## Phase 8: Location, Climate & Planting Calendar (v1.7+) :clipboard:
+## Phase 8: Location, Climate & Planting Calendar (v1.7+) :hammer:
 
 **Goal**: Enable location-aware planting schedules with a dashboard showing what to do today/this week/this month.
 
 | ID | User Story | Priority | Status |
 |----|------------|----------|--------|
-| US-8.1 | GPS location & climate zone setup | Must | |
-| US-8.2 | Frost date & hardiness zone API lookup | Must | |
-| US-8.3 | Plant calendar data model | Must | |
-| US-8.4 | Planting calendar view (tab) | Must | |
-| US-8.5 | Dashboard / today view | Must | |
-| US-8.6 | Tab-based main window architecture | Must | |
+| US-8.1 | GPS location & climate zone setup | Must | :white_check_mark: |
+| US-8.2 | Frost date & hardiness zone API lookup | Must | :white_check_mark: |
+| US-8.3 | Auto-update notification & one-click installer download | Should | |
+| US-8.4 | Plant calendar data model | Must | |
+| US-8.5 | Planting calendar view (tab) | Must | |
+| US-8.6 | Dashboard / today view | Must | |
+| US-8.7 | Tab-based main window architecture | Must | |
 
 ### Key Features
-- **GPS coordinates** on canvas to determine local climate zone and frost dates
-- **Online API lookup** for frost dates (USDA Frostline, Plantmaps, DWD) with manual fallback
+- **GPS coordinates** on canvas to determine local climate zone and frost dates :white_check_mark:
+- **Online API lookup** for frost dates via Open-Meteo ERA5 archive (free, no key, global coverage) :white_check_mark:
+- **Auto-update**: background startup check against GitHub Releases API; dismissible notification with "Download & Install" and "Skip this version"
 - **Plant calendar data model** extending `PlantSpeciesData` with sowing/transplant/harvest windows relative to frost dates
 - **Planting Calendar tab** with month-by-month Gantt chart showing indoor sow, direct sow, transplant, and harvest windows
 - **Dashboard** with actionable tasks: "Overdue", "Today", "This Week", "Coming Up"
@@ -243,32 +244,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 11: Infrastructure & App Polish (Future) :clipboard:
-
-**Goal**: Cross-cutting improvements to the installer, distribution, and in-app experience.
-
-| ID | User Story | Priority | Status |
-|----|------------|----------|--------|
-| US-11.1 | Auto-update notification & one-click installer download | Should | |
-
-### US-11.1: Auto-Update Notification & One-Click Installer Download
-
-At application startup, silently check GitHub Releases for a newer version. If one is available, show a dismissible notification with a "Download & Install" button. Only active when running from the packaged Windows executable (`sys.frozen`).
-
-**Key acceptance criteria**:
-- Background thread check -- never blocks the main window
-- Compares current version against latest GitHub Release tag via the Releases API
-- Shows release notes excerpt + "Download & Install" / "Skip this version" buttons
-- "Skip version X.Y.Z" preference persisted in QSettings
-- Gracefully handles network errors (timeout, offline) -- silently no-op
-- Uses only stdlib + `urllib` (no extra dependencies)
-- New file: `src/open_garden_planner/services/update_checker.py`
-
-Full technical details: see [`docs/roadmap.md`](https://github.com/cofade/open-garden-planner/blob/master/docs/roadmap.md)
-
----
-
-## Phase 12: Advanced Features (v2.0+) :crystal_ball:
+## Phase 11: Advanced Features (v2.0+) :crystal_ball:
 
 Future enhancements beyond v1.9:
 

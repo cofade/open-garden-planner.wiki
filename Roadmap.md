@@ -175,9 +175,9 @@
 | US-8.2 | Frost date & hardiness zone API lookup | Must | :white_check_mark: |
 | US-8.3 | Auto-update notification & one-click installer download | Should | :white_check_mark: v1.7.0 |
 | US-8.4 | Plant calendar data model | Must | :white_check_mark: v1.8.0 |
-| US-8.5 | Planting calendar view (tab) | Must | |
+| US-8.5 | Planting calendar view (tab) | Must | :white_check_mark: v1.8.2 |
 | US-8.6 | Dashboard / today view | Must | |
-| US-8.7 | Tab-based main window architecture | Must | |
+| US-8.7 | Tab-based main window architecture | Must | :white_check_mark: v1.8.2 |
 
 ### Key Features
 - **GPS coordinates** on canvas to determine local climate zone and frost dates :white_check_mark:

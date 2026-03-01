@@ -12,9 +12,9 @@
 | Backlog | - | :white_check_mark: Complete | Rotation, vertex editing, annotations |
 | **6** | **v1.0** | :white_check_mark: **Complete** | **Visual Polish & Public Release** |
 | **7** | **v1.0.6 - v1.6.x** | :white_check_mark: **Complete** | **CAD Precision & Constraints** |
-| **8** | **v1.7+** | :hammer: **In Progress** | **Location, Climate & Planting Calendar** |
-| 9 | v1.8+ | :clipboard: Planned | Seed Inventory & Propagation Planning |
-| 10 | v1.9+ | :clipboard: Planned | Companion Planting & Crop Rotation |
+| **8** | **v1.7 – v1.9.x** | :hammer: **In Progress** | **Location, Climate & Planting Calendar** |
+| 9 | v1.10+ | :clipboard: Planned | Seed Inventory & Propagation Planning |
+| 10 | v1.11+ | :clipboard: Planned | Companion Planting & Crop Rotation |
 | 11 | v2.0+ | :crystal_ball: Future | Advanced Features |
 
 ---

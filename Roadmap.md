@@ -12,9 +12,9 @@
 | Backlog | - | :white_check_mark: Complete | Rotation, vertex editing, annotations |
 | **6** | **v1.0** | :white_check_mark: **Complete** | **Visual Polish & Public Release** |
 | **7** | **v1.0.6 - v1.6.x** | :white_check_mark: **Complete** | **CAD Precision & Constraints** |
-| **8** | **v1.7 – v1.9.x** | :hammer: **In Progress** | **Location, Climate & Planting Calendar** |
-| 9 | v1.10+ | :clipboard: Planned | Seed Inventory & Propagation Planning |
-| 10 | v1.11+ | :clipboard: Planned | Companion Planting & Crop Rotation |
+| **8** | **v1.7 – v1.8.3** | :white_check_mark: **Complete** | **Location, Climate & Planting Calendar** |
+| **9** | **v1.8.5 – v1.8.6** | :white_check_mark: **Complete** | **Seed Inventory & Propagation Planning** |
+| **10** | **v1.9+** | :hammer: **In Progress** | **Companion Planting & Crop Rotation** |
 | 11 | v2.0+ | :crystal_ball: Future | Advanced Features |
 
 ---
@@ -165,7 +165,7 @@
 
 ---
 
-## Phase 8: Location, Climate & Planting Calendar (v1.7+) :hammer:
+## Phase 8: Location, Climate & Planting Calendar (v1.7 – v1.8.3) :white_check_mark:
 
 **Goal**: Enable location-aware planting schedules with a dashboard showing what to do today/this week/this month.
 
@@ -176,7 +176,7 @@
 | US-8.3 | Auto-update notification & one-click installer download | Should | :white_check_mark: v1.7.0 |
 | US-8.4 | Plant calendar data model | Must | :white_check_mark: v1.8.0 |
 | US-8.5 | Planting calendar view (tab) | Must | :white_check_mark: v1.8.2 |
-| US-8.6 | Dashboard / today view | Must | |
+| US-8.6 | Dashboard / today view | Must | :white_check_mark: v1.8.3 |
 | US-8.7 | Tab-based main window architecture | Must | :white_check_mark: v1.8.2 |
 
 ### Key Features
@@ -192,7 +192,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 9: Seed Inventory & Propagation Planning (v1.8+) :clipboard:
+## Phase 9: Seed Inventory & Propagation Planning (v1.8.5 – v1.8.6) :white_check_mark:
 
 **Goal**: Manage seed packets, track viability, and plan the full propagation cycle from indoor sowing to transplanting.
 
@@ -217,7 +217,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 10: Companion Planting & Crop Rotation (v1.9+) :clipboard:
+## Phase 10: Companion Planting & Crop Rotation (v1.9+) :hammer:
 
 **Goal**: Help gardeners optimize plant placement with companion planting recommendations and multi-year crop rotation tracking.
 

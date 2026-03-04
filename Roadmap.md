@@ -223,7 +223,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 | ID | User Story | Priority | Status |
 |----|------------|----------|--------|
-| US-10.1 | Companion planting database | Must | |
+| US-10.1 | Companion planting database | Must | :white_check_mark: v1.8.6 |
 | US-10.2 | Companion planting visual warnings | Must | |
 | US-10.3 | Companion planting recommendation panel | Should | |
 | US-10.4 | Whole-plan compatibility check | Should | |

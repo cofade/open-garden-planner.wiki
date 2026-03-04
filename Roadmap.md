@@ -203,7 +203,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | US-9.3 | Seed inventory management panel | Must | ✅ v1.9.0 |
 | US-9.4 | Seed inventory tab view | Must | ✅ v1.9.1 |
 | US-9.5 | Propagation planning (pre-cultivation) | Should | ✅ v1.8.5 |
-| US-9.6 | Seed-to-plant manual linking | Should | |
+| US-9.6 | Seed-to-plant manual linking | Should | ✅ v1.8.6 |
 
 ### Key Features
 - **Seed packet data model** with extended attributes: species, variety, purchase year, quantity, manufacturer, germination conditions (temp, light/dark, stratification), viability

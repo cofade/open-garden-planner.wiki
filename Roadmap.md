@@ -14,8 +14,10 @@
 | **7** | **v1.0.6 - v1.6.x** | :white_check_mark: **Complete** | **CAD Precision & Constraints** |
 | **8** | **v1.7 – v1.8.3** | :white_check_mark: **Complete** | **Location, Climate & Planting Calendar** |
 | **9** | **v1.8.5 – v1.8.6** | :white_check_mark: **Complete** | **Seed Inventory & Propagation Planning** |
-| **10** | **v1.9+** | :hammer: **In Progress** | **Companion Planting & Crop Rotation** |
-| 11 | v2.0+ | :crystal_ball: Future | Advanced Features |
+| **10** | **v1.8.6 – v1.9+** | :hammer: **In Progress** | **Companion Planting & Crop Rotation** |
+| 11 | v1.10+ | :crystal_ball: Future | Drawing Tools & Format Integration |
+| 12 | v1.11+ | :crystal_ball: Future | Smart Features & Simulation |
+| 13 | v2.0 | :crystal_ball: Future | 3D Visualization |
 
 ---
 
@@ -244,17 +246,32 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 11: Advanced Features (v2.0+) :crystal_ball:
+## Phase 11: Drawing Tools & Format Integration (v1.10+) :crystal_ball:
 
-Future enhancements beyond v1.9:
+**Goal**: Extend the drawing toolkit with curved geometry and enable bi-directional CAD interchange.
 
 - Additional drawing tools (arcs, curves, bezier paths)
 - DXF import/export for CAD interoperability
-- 3D visualization (Qt3D integration)
-- Sun path simulation
+
+---
+
+## Phase 12: Smart Features & Simulation (v1.11+) :crystal_ball:
+
+**Goal**: Layer intelligence on top of the plan — light, water, growth, cost, and community.
+
+- Sun path simulation (shade calculation by season)
 - Plant growth over time visualization
-- Plugin system
-- Community plant library sharing
 - Seasonal view (spring/summer/autumn/winter appearance)
 - Irrigation planning
 - Cost estimation
+- Plugin system
+- Community plant library sharing
+
+---
+
+## Phase 13: 3D Visualization (v2.0) :crystal_ball:
+
+**Goal**: Full three-dimensional garden view — the milestone that justifies a major version bump.
+
+- 3D visualization (Qt3D integration)
+- First-person walkthrough mode

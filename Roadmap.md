@@ -227,7 +227,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 |----|------------|----------|--------|
 | US-10.1 | Companion planting database | Must | :white_check_mark: v1.8.6 |
 | US-10.2 | Companion planting visual warnings | Must | :white_check_mark: v1.8.7 |
-| US-10.3 | Companion planting recommendation panel | Should | |
+| US-10.3 | Companion planting recommendation panel | Should | :white_check_mark: v1.8.8 |
 | US-10.4 | Whole-plan compatibility check | Should | |
 | US-10.5 | Crop rotation data model | Must | |
 | US-10.6 | Crop rotation recommendations | Should | |

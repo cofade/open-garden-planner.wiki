@@ -14,7 +14,7 @@
 | **7** | **v1.0.6 - v1.6.x** | :white_check_mark: **Complete** | **CAD Precision & Constraints** |
 | **8** | **v1.7 – v1.8.3** | :white_check_mark: **Complete** | **Location, Climate & Planting Calendar** |
 | **9** | **v1.8.5 – v1.8.6** | :white_check_mark: **Complete** | **Seed Inventory & Propagation Planning** |
-| **10** | **v1.8.6 – v1.9+** | :hammer: **In Progress** | **Companion Planting & Crop Rotation** |
+| **10** | **v1.8.6 – v1.8.12** | :white_check_mark: **Complete** | **Companion Planting & Crop Rotation** |
 | 11 | v1.10+ | :crystal_ball: Future | Drawing Tools & Format Integration |
 | 12 | v1.11+ | :crystal_ball: Future | Smart Features & Simulation |
 | 13 | v2.0 | :crystal_ball: Future | 3D Visualization |
@@ -219,7 +219,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 10: Companion Planting & Crop Rotation (v1.9+) :hammer:
+## Phase 10: Companion Planting & Crop Rotation (v1.8.6 – v1.8.12) :white_check_mark:
 
 **Goal**: Help gardeners optimize plant placement with companion planting recommendations and multi-year crop rotation tracking.
 
@@ -228,10 +228,10 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | US-10.1 | Companion planting database | Must | :white_check_mark: v1.8.6 |
 | US-10.2 | Companion planting visual warnings | Must | :white_check_mark: v1.8.7 |
 | US-10.3 | Companion planting recommendation panel | Should | :white_check_mark: v1.8.8 |
-| US-10.4 | Whole-plan compatibility check | Should | |
-| US-10.5 | Crop rotation data model | Must | |
-| US-10.6 | Crop rotation recommendations | Should | |
-| US-10.7 | Season management & plan duplication | Could | |
+| US-10.4 | Whole-plan compatibility check | Should | :white_check_mark: v1.8.9 |
+| US-10.5 | Crop rotation data model | Must | :white_check_mark: v1.8.11 |
+| US-10.6 | Crop rotation recommendations | Should | :white_check_mark: v1.8.11 |
+| US-10.7 | Season management & plan duplication | Could | :white_check_mark: v1.8.12 |
 
 ### Key Features
 - **Companion planting database** (60+ species, 200+ relationships) with beneficial/antagonistic classifications and reasons

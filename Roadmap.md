@@ -246,12 +246,36 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 11: Drawing Tools & Format Integration (v1.10+) :crystal_ball:
+## Phase 11: Bed Interior Design, Visual Polish & Advanced 2D Tools (v1.9.x) :wrench:
 
-**Goal**: Extend the drawing toolkit with curved geometry and enable bi-directional CAD interchange.
+**Goal**: Perfect the 2D garden planning experience — bed interior design, visual polish, annotations, shape operations, drawing tools, interoperability, smart features, and workflow improvements.
 
-- Additional drawing tools (arcs, curves, bezier paths)
-- DXF import/export for CAD interoperability
+| Status | US | Description |
+|--------|----|-------------|
+| :white_check_mark: | 11.1 | Plant-bed parent-child relationship |
+| | 11.2 | Plant spacing circles & overlap warnings |
+| | 11.3 | Square-foot grid overlay |
+| | 11.4 | Row planting mode |
+| | 11.5 | Expanded fill pattern library |
+| | 11.6 | Plant illustration expansion |
+| | 11.7 | Minimap / overview panel |
+| | 11.8 | Free text annotation tool |
+| | 11.9 | Auto area labels |
+| | 11.10 | Callout / leader line annotations |
+| | 11.11 | Group / ungroup |
+| | 11.12 | Boolean shape operations |
+| | 11.13 | Array along path |
+| | 11.14 | Ellipse drawing tool |
+| | 11.15 | Offset tool |
+| | 11.16 | Trim / extend tool |
+| | 11.17 | DXF export |
+| | 11.18 | DXF import |
+| | 11.19 | Multi-page PDF export |
+| | 11.20 | Shopping list generation |
+| | 11.21 | Pest & disease log |
+| | 11.22 | Succession planting |
+| | 11.23 | Garden journal (map-linked notes) |
+| | 11.24 | Find & replace objects |
 
 ---
 

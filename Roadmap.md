@@ -253,7 +253,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | Status | US | Description |
 |--------|----|-------------|
 | :white_check_mark: | 11.1 | Plant-bed parent-child relationship |
-| | 11.2 | Plant spacing circles & overlap warnings |
+| :white_check_mark: | 11.2 | Plant spacing circles & overlap warnings |
 | | 11.3 | Square-foot grid overlay |
 | | 11.4 | Row planting mode |
 | | 11.5 | Expanded fill pattern library |

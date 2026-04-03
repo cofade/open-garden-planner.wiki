@@ -262,7 +262,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | | 11.8 | Free text annotation tool |
 | | 11.9 | Auto area labels |
 | | 11.10 | Callout / leader line annotations |
-| | 11.11 | Group / ungroup |
+| :white_check_mark: | 11.11 | Group / ungroup |
 | | 11.12 | Boolean shape operations |
 | | 11.13 | Array along path |
 | | 11.14 | Ellipse drawing tool |

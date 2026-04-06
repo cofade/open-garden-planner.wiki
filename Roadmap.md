@@ -255,11 +255,10 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | :white_check_mark: | 11.1 | Plant-bed parent-child relationship |
 | :white_check_mark: | 11.2 | Plant spacing circles & overlap warnings |
 | :white_check_mark: | 11.3 | Square-foot grid overlay |
-| | 11.4 | Row planting mode |
-| | 11.5 | Expanded fill pattern library |
-| | 11.6 | Plant illustration expansion |
-| | 11.7 | Minimap / overview panel |
-| | 11.8 | Free text annotation tool |
+| ✅ | 11.5 | Expanded fill pattern library |
+| ✅ | 11.6 | Plant illustration expansion |
+| ✅ | 11.7 | Minimap / overview panel |
+| ✅ | 11.8 | Free text annotation tool |
 | | 11.9 | Auto area labels |
 | | 11.10 | Callout / leader line annotations |
 | :white_check_mark: | 11.11 | Group / ungroup |

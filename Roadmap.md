@@ -200,10 +200,10 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 | ID | User Story | Priority | Status |
 |----|------------|----------|--------|
-| US-9.1 | Seed packet data model | Must | ✅ v1.9.0 |
-| US-9.2 | Seed viability database | Must | ✅ v1.9.0 |
-| US-9.3 | Seed inventory management panel | Must | ✅ v1.9.0 |
-| US-9.4 | Seed inventory tab view | Must | ✅ v1.9.1 |
+| US-9.1 | Seed packet data model | Must | ✅ v1.8.4 |
+| US-9.2 | Seed viability database | Must | ✅ v1.8.4 |
+| US-9.3 | Seed inventory management panel | Must | ✅ v1.8.4 |
+| US-9.4 | Seed inventory tab view | Must | ✅ v1.8.4 |
 | US-9.5 | Propagation planning (pre-cultivation) | Should | ✅ v1.8.5 |
 | US-9.6 | Seed-to-plant manual linking | Should | ✅ v1.8.6 |
 
@@ -246,7 +246,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 11: Bed Interior Design, Visual Polish & Advanced 2D Tools (v1.9.x) :wrench:
+## Phase 11: Bed Interior Design, Visual Polish & Advanced 2D Tools (v1.8.x) :wrench:
 
 **Goal**: Perfect the 2D garden planning experience — bed interior design, visual polish, annotations, shape operations, drawing tools, interoperability, smart features, and workflow improvements.
 

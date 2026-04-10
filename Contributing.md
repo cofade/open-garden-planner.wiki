@@ -34,9 +34,33 @@ python -m ruff check src/
 - **Branch naming**: `feature/US-X.X-short-description`
 - **Commit messages**: `feat(US-X.X): Description` for features, `fix: Description` for bug fixes
 
+## Testing Requirements
+
+**Every pull request must include an integration test. No exceptions.**
+
+- **Unit tests** (`tests/unit/`) — cover pure business logic (geometry, commands, services)
+- **UI/widget tests** (`tests/ui/`) — cover dialog and panel widget state
+- **Integration tests** (`tests/integration/`) — cover full UI workflows; **required for every new feature**
+
+### Integration test pattern
+
+```python
+# Activate tool → simulate gesture → assert scene state
+canvas.set_active_tool(ToolType.RECTANGLE)
+tool = canvas.tool_manager.active_tool
+tool.mouse_press(event, QPointF(100, 100))
+tool.mouse_move(event, QPointF(400, 300))
+tool.mouse_release(event, QPointF(400, 300))
+
+rects = [i for i in canvas.scene().items() if isinstance(i, RectangleItem)]
+assert len(rects) == 1
+```
+
+See `docs/08-crosscutting-concepts/` section 8.10 for the full integration test guide.
+
 ## AI-Assisted Development
 
-**AI-assisted development is welcome.** Feel free to use Claude Code, GitHub Copilot, Cursor, or other AI-powered coding tools. We care about the quality of the result, not how you got there. Just ensure every contribution includes proper tests.
+**AI-assisted development is welcome.** Feel free to use Claude Code, GitHub Copilot, Cursor, or other AI-powered coding tools. We care about the quality of the result, not how you got there. Just ensure every contribution includes the required integration test (see above).
 
 ## License
 

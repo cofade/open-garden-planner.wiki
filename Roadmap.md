@@ -262,8 +262,8 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | | 11.9 | Auto area labels |
 | | 11.10 | Callout / leader line annotations |
 | :white_check_mark: | 11.11 | Group / ungroup |
-| | 11.12 | Boolean shape operations |
-| | 11.13 | Array along path |
+| :white_check_mark: | 11.12 | Boolean shape operations |
+| :white_check_mark: | 11.13 | Array along path |
 | | 11.14 | Ellipse drawing tool |
 | | 11.15 | Offset tool |
 | | 11.16 | Trim / extend tool |

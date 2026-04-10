@@ -21,6 +21,16 @@
 
 ---
 
+## Dev Infrastructure
+
+> Infrastructure improvements that apply project-wide, independent of product user stories.
+
+| ID   | Description            | Status |
+|------|------------------------|--------|
+| DI-1 | SAST pipeline (Bandit) | :white_check_mark: |
+
+---
+
 ## Phase 1: Foundation (v0.1) :white_check_mark:
 
 **Goal**: Basic working application with canvas, drawing, and file operations.

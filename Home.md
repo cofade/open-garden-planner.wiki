@@ -13,13 +13,15 @@ Open Garden Planner is an open-source desktop application that combines CAD-like
 
 ## Current Status
 
-Phases 1-7 complete (v1.6.x). Currently planning **Phase 8: Location, Climate & Planting Calendar** (v1.7+).
+Phases 1-10 complete (v1.8.x). Currently working on **Phase 11: Bed Interior Design, Visual Polish & Advanced 2D Tools**.
 
 See the [Roadmap](Roadmap) for full details.
 
-## Resources
+## Community & Resources
 
 - [GitHub Repository](https://github.com/cofade/open-garden-planner)
 - [Latest Release / Download](https://github.com/cofade/open-garden-planner/releases/latest)
+- [GitHub Discussions](https://github.com/cofade/open-garden-planner/discussions) — questions, ideas, and general chat
+- [Project Board](https://github.com/users/cofade/projects/1) — Kanban board with open work items
 - [Issue Tracker](https://github.com/cofade/open-garden-planner/issues)
 - [License (GPLv3)](https://github.com/cofade/open-garden-planner/blob/master/LICENSE)

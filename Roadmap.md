@@ -285,6 +285,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | | 11.22 | Succession planting |
 | | 11.23 | Garden journal (map-linked notes) |
 | | 11.24 | Find & replace objects |
+| :white_check_mark: | 11.25 | Missing translations & Change Type menu |
 
 ---
 

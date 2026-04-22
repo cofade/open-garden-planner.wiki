@@ -275,7 +275,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | :white_check_mark: | 11.12 | Boolean shape operations |
 | :white_check_mark: | 11.13 | Array along path |
 | | 11.14 | Ellipse drawing tool |
-| | 11.15 | Offset tool |
+| :white_check_mark: | 11.15 | Offset tool |
 | :white_check_mark: | 11.16 | Trim / extend tool |
 | | 11.17 | DXF export |
 | | 11.18 | DXF import |

@@ -274,7 +274,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | :white_check_mark: | 11.11 | Group / ungroup |
 | :white_check_mark: | 11.12 | Boolean shape operations |
 | :white_check_mark: | 11.13 | Array along path |
-| | 11.14 | Ellipse drawing tool |
+| :white_check_mark: | 11.14 | Ellipse drawing tool |
 | :white_check_mark: | 11.15 | Offset tool |
 | :white_check_mark: | 11.16 | Trim / extend tool |
 | | 11.17 | DXF export |
@@ -289,7 +289,25 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 12: Smart Features & Simulation (v1.11+) :crystal_ball:
+## Phase 12: Weather & Smart Features (v1.9.x) :partly_sunny:
+
+**Goal**: Bring live weather data into the planner and add smart features for shopping, pest tracking, succession planting, and garden journaling.
+
+| Status | US | Description |
+|--------|----|-------------|
+| :white_check_mark: | 12.1 | Weather forecast widget in Dashboard |
+| | 12.2 | Frost alert & plant-aware warnings |
+| | 12.3 | DXF export |
+| | 12.4 | DXF import |
+| | 12.5 | Multi-page PDF export |
+| | 12.6 | Shopping list generation |
+| | 12.7 | Pest & disease log |
+| | 12.8 | Succession planting |
+| | 12.9 | Garden journal (map-linked notes) |
+
+---
+
+## Phase 13: Smart Features & Simulation (v1.11+) :crystal_ball:
 
 **Goal**: Layer intelligence on top of the plan — light, water, growth, cost, and community.
 

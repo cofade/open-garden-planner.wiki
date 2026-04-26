@@ -296,7 +296,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | Status | US | Description |
 |--------|----|-------------|
 | :white_check_mark: | 12.1 | Weather forecast widget in Dashboard |
-| | 12.2 | Frost alert & plant-aware warnings |
+| :white_check_mark: | 12.2 | Frost alert & plant-aware warnings |
 | | 12.3 | DXF export |
 | | 12.4 | DXF import |
 | | 12.5 | Multi-page PDF export |

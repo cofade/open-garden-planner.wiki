@@ -258,34 +258,27 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ## Phase 11: Bed Interior Design, Visual Polish & Advanced 2D Tools (v1.8.x) :wrench:
 
-**Goal**: Perfect the 2D garden planning experience — bed interior design, visual polish, annotations, shape operations, drawing tools, interoperability, smart features, and workflow improvements.
+**Goal**: Perfect the 2D garden planning experience — bed interior design, visual polish, annotations, shape operations, drawing tools, and workflow improvements.
 
 | Status | US | Description |
 |--------|----|-------------|
-| :white_check_mark: | 11.1 | Plant-bed parent-child relationship |
-| :white_check_mark: | 11.2 | Plant spacing circles & overlap warnings |
-| :white_check_mark: | 11.3 | Square-foot grid overlay |
+| ✅ | 11.1 | Plant-bed parent-child relationship |
+| ✅ | 11.2 | Plant spacing circles & overlap warnings |
+| ✅ | 11.3 | Square-foot grid overlay |
 | ✅ | 11.5 | Expanded fill pattern library |
 | ✅ | 11.6 | Plant illustration expansion |
 | ✅ | 11.7 | Minimap / overview panel |
 | ✅ | 11.8 | Free text annotation tool |
 | | 11.9 | Auto area labels |
 | | 11.10 | Callout / leader line annotations |
-| :white_check_mark: | 11.11 | Group / ungroup |
-| :white_check_mark: | 11.12 | Boolean shape operations |
-| :white_check_mark: | 11.13 | Array along path |
-| :white_check_mark: | 11.14 | Ellipse drawing tool |
-| :white_check_mark: | 11.15 | Offset tool |
-| :white_check_mark: | 11.16 | Trim / extend tool |
-| | 11.17 | DXF export |
-| | 11.18 | DXF import |
-| | 11.19 | Multi-page PDF export |
-| | 11.20 | Shopping list generation |
-| | 11.21 | Pest & disease log |
-| | 11.22 | Succession planting |
-| | 11.23 | Garden journal (map-linked notes) |
+| ✅ | 11.11 | Group / ungroup |
+| ✅ | 11.12 | Boolean shape operations |
+| ✅ | 11.13 | Array along path |
+| ✅ | 11.14 | Ellipse drawing tool |
+| ✅ | 11.15 | Offset tool |
+| ✅ | 11.16 | Trim / extend tool |
 | | 11.24 | Find & replace objects |
-| :white_check_mark: | 11.25 | Missing translations & Change Type menu |
+| ✅ | 11.25 | Missing translations & Change Type menu |
 
 ---
 
@@ -295,8 +288,8 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 | Status | US | Description |
 |--------|----|-------------|
-| :white_check_mark: | 12.1 | Weather forecast widget in Dashboard |
-| :white_check_mark: | 12.2 | Frost alert & plant-aware warnings |
+| ✅ | 12.1 | Weather forecast widget in Dashboard |
+| ✅ | 12.2 | Frost alert & plant-aware warnings |
 | | 12.3 | DXF export |
 | | 12.4 | DXF import |
 | | 12.5 | Multi-page PDF export |
@@ -304,6 +297,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | | 12.7 | Pest & disease log |
 | | 12.8 | Succession planting |
 | | 12.9 | Garden journal (map-linked notes) |
+| | 12.10 | Soil health tracking & amendment calculator |
 
 ---
 

@@ -269,15 +269,15 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | ✅ | 11.6 | Plant illustration expansion |
 | ✅ | 11.7 | Minimap / overview panel |
 | ✅ | 11.8 | Free text annotation tool |
-| | 11.9 | Auto area labels |
-| | 11.10 | Callout / leader line annotations |
+| ✅ | 11.9 | Auto area labels |
+| ✅ | 11.10 | Callout / leader line annotations |
 | ✅ | 11.11 | Group / ungroup |
 | ✅ | 11.12 | Boolean shape operations |
 | ✅ | 11.13 | Array along path |
 | ✅ | 11.14 | Ellipse drawing tool |
 | ✅ | 11.15 | Offset tool |
 | ✅ | 11.16 | Trim / extend tool |
-| | 11.24 | Find & replace objects |
+| ✅ | 11.24 | Find & replace objects |
 | ✅ | 11.25 | Missing translations & Change Type menu |
 
 ---

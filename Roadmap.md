@@ -299,6 +299,13 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | | 12.9 | Garden journal (map-linked notes) |
 | ✅ | 12.10 | Soil health tracking & amendment calculator |
 
+### Phase 12 issue work
+
+| Status | Issue / PR | Description |
+|--------|------------|-------------|
+| ✅ | #170 / #174 | Auto-populate plant species data on canvas drop + bundled species DB (118 records, ADR-014). Auto-fires US-12.10d warnings. |
+| 🐛 | #173 | US-12.10d soil-warning has stale state on plant move/reparent (filed during #170 testing). |
+
 ---
 
 ## Phase 13: Smart Features & Simulation (v1.11+) :crystal_ball:

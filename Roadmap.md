@@ -294,7 +294,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | ✅ | 12.4 | DXF import |
 | ✅ | 12.5 | Multi-page PDF export |
 | ✅ | 12.6 | Shopping list generation |
-| | 12.7 | Pest & disease log |
+| ✅ | 12.7 | Pest & disease log |
 | | 12.8 | Succession planting |
 | | 12.9 | Garden journal (map-linked notes) |
 | ✅ | 12.10 | Soil health tracking & amendment calculator |

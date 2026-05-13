@@ -15,9 +15,10 @@
 | **8** | **v1.7 – v1.8.3** | :white_check_mark: **Complete** | **Location, Climate & Planting Calendar** |
 | **9** | **v1.8.5 – v1.8.6** | :white_check_mark: **Complete** | **Seed Inventory & Propagation Planning** |
 | **10** | **v1.8.6 – v1.8.12** | :white_check_mark: **Complete** | **Companion Planting & Crop Rotation** |
-| 11 | v1.10+ | :crystal_ball: Future | Drawing Tools & Format Integration |
-| 12 | v1.11+ | :crystal_ball: Future | Smart Features & Simulation |
-| 13 | v2.0 | :crystal_ball: Future | 3D Visualization |
+| **11** | **v1.8.13+** | :white_check_mark: **Complete** | **Bed Interior Design, Visual Polish & Advanced 2D Tools** |
+| **12** | **v1.9.0 – v1.10.x** | :white_check_mark: **Complete** | **Weather & Smart Features** |
+| 13 | v2.0 | :crystal_ball: Future | 3D Visualization & Sun/Shade |
+| 14 | v2.1+ | :crystal_ball: Future | Platform & Community |
 
 ---
 
@@ -256,7 +257,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 11: Bed Interior Design, Visual Polish & Advanced 2D Tools (v1.8.x) :wrench:
+## Phase 11: Bed Interior Design, Visual Polish & Advanced 2D Tools (v1.8.x) :white_check_mark:
 
 **Goal**: Perfect the 2D garden planning experience — bed interior design, visual polish, annotations, shape operations, drawing tools, and workflow improvements.
 
@@ -282,7 +283,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 12: Weather & Smart Features (v1.9.x) :partly_sunny:
+## Phase 12: Weather & Smart Features (v1.9.0 – v1.10.x) :white_check_mark:
 
 **Goal**: Bring live weather data into the planner and add smart features for shopping, pest tracking, succession planting, and garden journaling.
 
@@ -296,7 +297,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | ✅ | 12.6 | Shopping list generation |
 | ✅ | 12.7 | Pest & disease log |
 | ✅ | 12.8 | Succession planting |
-| | 12.9 | Garden journal (map-linked notes) |
+| ✅ | 12.9 | Garden journal (map-linked notes) |
 | ✅ | 12.10 | Soil health tracking & amendment calculator |
 | ✅ | 12.11 | Smart amendment composition + toggleable library + soil texture |
 
@@ -309,23 +310,24 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 13: Smart Features & Simulation (v1.11+) :crystal_ball:
+## Phase 13: 3D Visualization & Sun/Shade (v2.0) :crystal_ball:
 
-**Goal**: Layer intelligence on top of the plan — light, water, growth, cost, and community.
+**Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that justifies a major version bump.
 
-- Sun path simulation (shade calculation by season)
-- Plant growth over time visualization
-- Seasonal view (spring/summer/autumn/winter appearance)
-- Irrigation planning
-- Cost estimation
-- Plugin system
-- Community plant library sharing
+- 3D visualization (Qt3D integration)
+- Object height properties (walls, fences, trees, structures)
+- Sun path simulation (shade calculation by season, time-of-day animation, seasonal analysis)
+- First-person walkthrough mode
+- Plant growth over time visualization (seedling → mature)
 
 ---
 
-## Phase 13: 3D Visualization (v2.0) :crystal_ball:
+## Phase 14: Platform & Community (v2.1+) :crystal_ball:
 
-**Goal**: Full three-dimensional garden view — the milestone that justifies a major version bump.
+**Goal**: Extend the platform with community features, plugins, and cross-platform support.
 
-- 3D visualization (Qt3D integration)
-- First-person walkthrough mode
+- Plugin system for extensibility
+- Community template sharing / marketplace
+- Irrigation planning & drip system design
+- Cost estimation & budget tracking (advanced)
+- Cross-platform packaging (macOS, Linux)

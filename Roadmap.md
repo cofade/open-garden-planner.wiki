@@ -312,7 +312,20 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 13: 3D Visualization & Sun/Shade (v2.0) :crystal_ball:
+## Phase 13: CAD Precision Boost — Package A (v1.11.0) ✅
+
+**Goal**: Close the most-cited CAD precision gaps in one PR — typed coordinate input (relative + polar), two new snap modes (midpoint + intersection) under a unified snap engine, and a Dynamic Input cursor overlay. See ADR-020 (snap engine) and ADR-021 (input pipeline). Bundled as GitHub issue #186.
+
+| Status | US | Description |
+|--------|----|-------------|
+| ✅ | A1 | Relative coordinate input `@dx,dy` (status bar + cursor overlay) |
+| ✅ | A2 | Polar coordinate input `@dist<angle` |
+| ✅ | A3 | Midpoint + intersection snap modes, View-menu toggles |
+| ✅ | A4 | Dynamic Input cursor-anchored overlay |
+
+---
+
+## Phase 14: 3D Visualization & Sun/Shade (v2.0) :crystal_ball:
 
 **Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that justifies a major version bump.
 
@@ -324,7 +337,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 14: Platform & Community (v2.1+) :crystal_ball:
+## Phase 15: Platform & Community (v2.1+) :crystal_ball:
 
 **Goal**: Extend the platform with community features, plugins, and cross-platform support.
 

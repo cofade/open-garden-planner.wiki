@@ -325,6 +325,24 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
+## Phase 13: CAD Precision Boost — Package B (v1.12.0) ✅
+
+**Goal**: Close the remaining CAD precision gaps in one coordinated release — curve tools (cubic Bezier + 3-point arc), corner editors (fillet + chamfer), and three new reference-point-aware snap modes (nearest, perpendicular, tangent). See ADR-022 (Bezier model + filleted-rectangle conversion) and ADR-023 (snap pipeline v2).
+
+| Status | US | Description |
+|--------|----|-------------|
+| ✅ | B1 | Cubic Bezier pen tool (`B`) — click-only authoring produces a Catmull-Rom-smooth curve through the anchors; drag overrides with manual tangents |
+| ✅ | B2 | 3-point Arc tool (`A`) — circumcenter math + collinear→polyline fallback |
+| ✅ | B3 | Fillet (`Shift+F`) + Chamfer (`Shift+C`) — polyline/polygon mutate in place; rectangle → polygon-with-arc (destructive, undoable) |
+| ✅ | B4 | Nearest-point fallback snap (priority 45, default off) — auto-emits POINT_ON_EDGE / POINT_ON_CIRCLE constraints for snapped polyline vertices |
+| ✅ | B5 | Perpendicular snap from active tool's `last_point` (priority 25) |
+| ✅ | B6 | Tangent snap onto circles + arcs from `last_point` (priority 26) |
+| ⛔ | B7 | Paper Space MVP — **dropped during PR #191 manual-test review.** Existing `pdf_report_service` already produces multi-page PDFs at chosen paper sizes; a second-space CAD-style workflow added no user value on top |
+
+**Follow-up issues opened**: #192 (TANGENT constraint type), #193 (vertex editing for Bezier + Arc), #195 (arc endpoint precision), #196 (snap-to-constraint for MIDPOINT + PERPENDICULAR), #197 (constraint enforcement on drag).
+
+---
+
 ## Phase 14: 3D Visualization & Sun/Shade (v2.0) :crystal_ball:
 
 **Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that justifies a major version bump.

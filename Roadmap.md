@@ -339,7 +339,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | ✅ | B6 | Tangent snap onto circles + arcs from `last_point` (priority 26) |
 | ⛔ | B7 | Paper Space MVP — **dropped during PR #191 manual-test review.** Existing `pdf_report_service` already produces multi-page PDFs at chosen paper sizes; a second-space CAD-style workflow added no user value on top |
 
-**Follow-up issues**: ✅ #192 (TANGENT constraint type), ✅ #196 (snap-to-constraint for MIDPOINT + PERPENDICULAR), ✅ #197 (constraint enforcement on drag), ✅ #190 (overlay real-finalize test) — all resolved in PR #198 "Make snap-constraints real" (v1.13.0; snap engagements become enforceable constraints, TANGENT = edge⟂radius + POINT_ON_CIRCLE, see ADR-024). Remaining: #193 (vertex editing for Bezier + Arc), #195 (arc endpoint precision) — next PR.
+**Follow-up issues**: ✅ #192 (TANGENT constraint type), ✅ #196 (snap-to-constraint for MIDPOINT + PERPENDICULAR), ✅ #197 (constraint enforcement on drag), ✅ #190 (overlay real-finalize test) — all resolved in PR #198 "Make snap-constraints real" (v1.13.0; snap engagements become enforceable constraints, TANGENT = edge⟂radius + POINT_ON_CIRCLE, see ADR-024). ✅ #193 (vertex/handle editing for Bezier + Arc), ✅ #195 (arc endpoint precision) — both resolved in PR #202 "Curve item polish" (v1.14.0; selection-driven `CurveControlHandle` reshape with one-undo-step, exact cubic-Bézier arc rendering, and the 3-point arc tool reordered to start→end→bulge, see ADR-025). Remaining: #187 Mirror tool (US-B4 remainder) — next PR.
 
 ---
 

@@ -309,6 +309,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | ✅ | #173 / #175 | Soil-warning refresh on reparent + plant z-elevation above bed; bonus fix for edit-via-history duplicate guard. |
 | ✅ | PR #184    | Sims-style toolbar: Object Gallery moves out of sidebar into 10 category dropdowns + global search (ADR-018). Adds `UiStateStore` for window/splitter/panel persistence. |
 | ✅ | satellite picker | Embedded Google Maps satellite background picker (ADR-019). Drag-to-define rectangle, analytical pixel→meter scale from Web-Mercator (no manual calibration), canvas auto-resizes to the selection, geo metadata persists in `.ogp`. API key via `OGP_GOOGLE_MAPS_KEY` in `.env`. |
+| ✅ | #199 / #204 | Data-loss-on-update fix (ADR-027). File dialogs now default to `Documents\Open Garden Planner` (never the install dir), and the uninstaller rescues any `.ogp` left in the program folder to `Documents\Open Garden Planner\Recovered Plans` before removing it. Forward-protective: the one upgrade *from* a pre-fix version still runs the old uninstaller, so move plans out of the install folder before that update. |
 
 ---
 

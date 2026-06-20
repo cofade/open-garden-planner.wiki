@@ -350,6 +350,19 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
+## Phase 13: Garden Smart Features — Package C (epic #188) — in progress
+
+**Goal**: Extend the Phase 12 smart-features set with harvest logging, task reminders, vertical/container gardening, and parametric smart symbols.
+
+| Status | US | Description |
+|--------|----|-------------|
+| ⬜ | C1 | Harvest tracking / yield log |
+| ✅ | C2 | Task management & reminders (v1.17.0, PR #227) — unified **Tasks** tab (Ctrl+5) aggregating auto-generated tasks (planting calendar, succession, soil amendments, frost) + user-created manual tasks, grouped by urgency, with done/snooze/dismiss/archive, undoable manual tasks, additive `.ogp` persistence, and a startup overdue-task reminder bar. See ADR-029. |
+| ⬜ | C3 | Vertical gardening + container gardening |
+| ⬜ | C4 | Parametric blocks / smart symbols |
+
+---
+
 ## Phase 14: 3D Visualization & Sun/Shade (v2.0) :crystal_ball:
 
 **Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that justifies a major version bump.

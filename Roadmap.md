@@ -357,7 +357,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | Status | US | Description |
 |--------|----|-------------|
 | ⬜ | C1 | Harvest tracking / yield log |
-| ✅ | C2 | Task management & reminders (v1.17.0, PR #227) — unified **Tasks** tab (Ctrl+5) aggregating auto-generated tasks (planting calendar, succession, soil amendments, frost) + user-created manual tasks, grouped by urgency, with done/snooze/dismiss/archive, undoable manual tasks, additive `.ogp` persistence, and a startup overdue-task reminder bar. See ADR-029. |
+| ✅ | C2 | Task management & reminders (v1.17.0, PR #227) — unified **Tasks** tab (Ctrl+5) aggregating auto-generated tasks (planting calendar, succession, soil amendments, frost) + user-created manual tasks, grouped by urgency, with done/snooze/dismiss/archive, undoable manual tasks, additive `.ogp` persistence, and a startup overdue-task reminder bar. See ADR-029. **Convergence (#228) + panel-staleness fix (#225):** the planting-calendar dashboard now shares the same task-generation engine and a single status write-path (`set_task_completion` delegates to `set_task_status`); soil-mismatch became a shared generator (shown on both surfaces) and manual tasks now appear on the calendar's actionable strip; the calendar/companion/crop-rotation panels refresh correctly on undo/redo. |
 | ⬜ | C3 | Vertical gardening + container gardening |
 | ⬜ | C4 | Parametric blocks / smart symbols |
 

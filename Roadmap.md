@@ -363,6 +363,16 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
+## UI/UX: Sidebar Accordion (issue #226) ✅
+
+**Goal**: Declutter the right sidebar — replace the static stack of 9 always-expanded panels with a hover-peek + click-to-pin accordion.
+
+| Status | Issue | Description |
+|--------|-------|-------------|
+| ✅ | #226 | Hover-peek + click-to-toggle sidebar accordion (v1.18.0). All panels **collapsed at startup** (no pin persistence). **Hover** peeks a bar open in place; **click** the title toggles it open/closed with an **animated** organic expansion. Panels keep a **fixed order** (opening one never reorders the list); open panels **fill the surplus space** (content-weighted — one fills the sidebar, several share by content size) and the sidebar **scrolls** on overflow. The three selection-driven panels (Plant Details / Companion / Crop Rotation) are **hidden entirely until a matching item is selected** (no empty placeholder bars): a plant shows + auto-opens Plant Details + Companion, a bed shows + auto-opens Crop Rotation, and an auto-opened panel is **closable with one click** (stays closed for that selection; a new selection re-opens it). New `SidebarController` owns a `COLLAPSED/PEEKING/PINNED` state machine over one `QVBoxLayout` in a `QScrollArea` (no reparenting). The first cut used a bottom `QSplitter` (equal-share/draggable) but was reworked after manual testing (reordering + no animation + unclosable selection panels). Deferred: keyboard equivalents. See ADR-030. |
+
+---
+
 ## Phase 14: 3D Visualization & Sun/Shade (v2.0) :crystal_ball:
 
 **Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that justifies a major version bump.

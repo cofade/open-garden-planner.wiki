@@ -356,7 +356,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 | Status | US | Description |
 |--------|----|-------------|
-| ⬜ | C1 | Harvest tracking / yield log |
+| ✅ | C1 | Harvest tracking / yield log (v1.19.0, PR #235) — per-plant/bed **"Log Harvest…"** dialog (Entry + History, undoable Add/Edit/Delete) keyed by item UUID under the additive `.ogp` `harvest_logs` key (no FILE_VERSION bump). Garden-wide **Harvest** dashboard tab (**Ctrl+6**) with per-species/year/unit totals (different units never summed), CSV export + optional PDF "Harvest summary" page. Each harvest auto-creates a pin-less `harvest`-tagged journal note; history carries forward on new-season rollover. Double-click a row to select the plant/bed on the canvas. Mirrors the pest-log architecture. See FR-23. |
 | ✅ | C2 | Task management & reminders (v1.17.0, PR #227) — unified **Tasks** tab (Ctrl+5) aggregating auto-generated tasks (planting calendar, succession, soil amendments, frost) + user-created manual tasks, grouped by urgency, with done/snooze/dismiss/archive, undoable manual tasks, additive `.ogp` persistence, and a startup overdue-task reminder bar. See ADR-029. **Convergence (#228) + panel-staleness fix (#225):** the planting-calendar dashboard now shares the same task-generation engine and a single status write-path (`set_task_completion` delegates to `set_task_status`); soil-mismatch became a shared generator (shown on both surfaces) and manual tasks now appear on the calendar's actionable strip; the calendar/companion/crop-rotation panels refresh correctly on undo/redo. |
 | ⬜ | C3 | Vertical gardening + container gardening |
 | ⬜ | C4 | Parametric blocks / smart symbols |

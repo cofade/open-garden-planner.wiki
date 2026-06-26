@@ -350,7 +350,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 13: Garden Smart Features — Package C (epic #188) — in progress
+## Phase 13: Garden Smart Features — Package C (epic #188) ✅ Complete (v1.20.0)
 
 **Goal**: Extend the Phase 12 smart-features set with harvest logging, task reminders, vertical/container gardening, and parametric smart symbols.
 
@@ -358,8 +358,8 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 |--------|----|-------------|
 | ✅ | C1 | Harvest tracking / yield log (v1.19.0, PR #235) — per-plant/bed **"Log Harvest…"** dialog (Entry + History, undoable Add/Edit/Delete) keyed by item UUID under the additive `.ogp` `harvest_logs` key (no FILE_VERSION bump). Garden-wide **Harvest** dashboard tab (**Ctrl+6**) with per-species/year/unit totals (different units never summed), CSV export + optional PDF "Harvest summary" page. Each harvest auto-creates a pin-less `harvest`-tagged journal note; history carries forward on new-season rollover. Double-click a row to select the plant/bed on the canvas. Mirrors the pest-log architecture. See FR-23. |
 | ✅ | C2 | Task management & reminders (v1.17.0, PR #227) — unified **Tasks** tab (Ctrl+5) aggregating auto-generated tasks (planting calendar, succession, soil amendments, frost) + user-created manual tasks, grouped by urgency, with done/snooze/dismiss/archive, undoable manual tasks, additive `.ogp` persistence, and a startup overdue-task reminder bar. See ADR-029. **Convergence (#228) + panel-staleness fix (#225):** the planting-calendar dashboard now shares the same task-generation engine and a single status write-path (`set_task_completion` delegates to `set_task_status`); soil-mismatch became a shared generator (shown on both surfaces) and manual tasks now appear on the calendar's actionable strip; the calendar/companion/crop-rotation panels refresh correctly on undo/redo. |
-| ⬜ | C3 | Vertical gardening + container gardening |
-| ⬜ | C4 | Parametric blocks / smart symbols |
+| ✅ | C3 | Vertical gardening + container gardening (v1.20.0, PR #236) — **Containers**, **Round Containers**, and **Wall Planters** as soil-bearing plant-parents (per-container soil profile: material/drainage/fill-height → auto soil volume in litres + watering hint; capacity-overrun badge; soil tests + amendment calc; shopping-list volume by height) plus a **Trellis** vertical structure (plant-parent but no soil — its context menu offers Pest/Harvest/Succession, not Soil-test/Grid; climber spacing is measured 1-D along the trellis's rotation-aware long axis). New **"Vertical & Container"** toolbar category; all ride existing shape items with new `ObjectType`s (predicate split, ADR-031); additive `.ogp` (no FILE_VERSION bump). |
+| ✅ | C4 | Parametric blocks / smart symbols (v1.20.0, PR #236) — **engine shipped; sidebar panel deferred (hidden) this release.** Reusable parametric blocks (raised-bed-with-rows, pergola, fence panel, gabled greenhouse, 3-section compost bay) defined in versioned **JSON** (bundled + user `<app-data>/smart_symbols/`, drop-a-file extensible) with a declarative geometry DSL evaluated by a safe no-`eval` evaluator; instances store `id+version+params` and **regenerate** geometry (cached-geometry fallback on missing/version-mismatch), edit by typed parameter in the properties panel (undoable), and export to DXF as BLOCK + INSERT. Untrusted-JSON loading is crash-proof by construction (the user-file loader skips any bad file). The **Smart Symbols sidebar panel is hidden from the UI** pending clearer demand (one-line re-enable); symbols in an existing plan still work. See ADR-032, FR-25. |
 
 ---
 

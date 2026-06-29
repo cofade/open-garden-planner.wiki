@@ -373,6 +373,19 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
+## Phase 13: Agent Integration — Package D (MCP server, epic #237)
+
+**Goal**: Let AI agents (Claude, Cursor, any MCP client) work on a garden plan via an embedded Model Context Protocol server. v1 = read/visualise/export on a write-ready core; write + domain intelligence follow.
+
+| Status | US | Description |
+|--------|----|-------------|
+| ✅ | D1.1 | Embedded MCP server spike (v1.21.0, PR #239). An **on-by-default**, read-only, **loopback-only** streamable-HTTP server runs inside the GUI on a background thread, exposing one tool `get_plan_summary` (bed/plant/shape counts, canvas size, layers, file, dirty flag). Reusable `MainThreadBridge` marshals tool calls onto the Qt main thread (write-ready core); async handler + `anyio.to_thread` keep the event loop free; `abort_pending()` gives deadlock-free shutdown. Reads go through a read-only `ProjectManager.snapshot_dict` (never mutates). Proved the **PyInstaller bundling** of the `mcp`/`uvicorn`/`starlette`/`pydantic` stack (frozen-exe served a real client) — fixing two real packaging traps (`mcp.cli` `sys.exit` during `collect_submodules`; uvicorn needs `multiprocessing`). Default-on chosen after manual testing showed opt-in was an adoption dealbreaker. See ADR-033/034, FR-26, §8.19. |
+| 📋 | D1.2–D1.5 | More read tools (list/get/spatial/diagnostics), render-canvas image, exports (PDF/DXF/CSV/save), resources + prompts. |
+| 📋 | D1.6 (#240) | **AI client onboarding** — in-app "Connect your AI assistant" helper: detect installed clients (Claude Desktop/Code/Cursor) and one-click register the server URL; copy-paste fallback. Solves discovery. |
+| 📋 | D2 / D3 | Write/edit tools (auto-apply, undoable, free co-edit) then domain-intelligence tools. **Token auth is a hard prerequisite before any write tool.** |
+
+---
+
 ## Phase 14: 3D Visualization & Sun/Shade (v2.0) :crystal_ball:
 
 **Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that justifies a major version bump.

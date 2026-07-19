@@ -390,15 +390,25 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 14: 3D Visualization & Sun/Shade (v2.0) :crystal_ball:
+## Phase 14: 3D Visualization & Sun/Shade (v2.0) :hammer_and_wrench:
 
 **Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that justifies a major version bump.
 
-- 3D visualization (Qt3D integration)
-- Object height properties (walls, fences, trees, structures)
-- Sun path simulation (shade calculation by season, time-of-day animation, seasonal analysis)
-- First-person walkthrough mode
-- Plant growth over time visualization (seedling → mature)
+**In progress — epic [#255](https://github.com/cofade/open-garden-planner/issues/255)** (planned 2026-07-19; slice order is deliberately 2D-first so the sun/shade value ships even if the 3D engine spike returns NO-GO):
+
+| US | Description | Issue | Status |
+|----|-------------|-------|--------|
+| US-E1 | Solar position engine (Qt-free NOAA/Meeus `core/solar.py`) | [#256](https://github.com/cofade/open-garden-planner/issues/256) | In review (PR #266) |
+| US-E2 | Object height property (additive metadata + resolver + panel field) | [#257](https://github.com/cofade/open-garden-planner/issues/257) | In review (PR #266) |
+| US-E3 | 2D analytic shadow overlay + sun date/time control | [#258](https://github.com/cofade/open-garden-planner/issues/258) | In review |
+| US-E4 | Hours-of-sun heatmap (threaded aggregation, horticultural bands) | [#259](https://github.com/cofade/open-garden-planner/issues/259) | Planned |
+| US-E5 | 3D engine spike — GO/NO-GO, ADR-038 | [#260](https://github.com/cofade/open-garden-planner/issues/260) | Planned |
+| US-E6 | 3D view MVP (extruded footprints, orbit camera, solar light) | [#261](https://github.com/cofade/open-garden-planner/issues/261) | Blocked by E5 |
+| US-E7 | First-person walkthrough | [#262](https://github.com/cofade/open-garden-planner/issues/262) | Blocked by E6 |
+| US-E8 | Plant growth-over-time visualization | [#263](https://github.com/cofade/open-garden-planner/issues/263) | Blocked by E6 / fallback |
+| US-E9 | *(Optional)* AI asset-generation dev tooling | [#264](https://github.com/cofade/open-garden-planner/issues/264) | Optional |
+
+(Statuses flip to ✅ here as the corresponding PRs merge to master.)
 
 ---
 

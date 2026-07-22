@@ -403,7 +403,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | US-E3 | 2D analytic shadow overlay + sun date/time control | [#258](https://github.com/cofade/open-garden-planner/issues/258) | ✅ v1.24.6 |
 | US-E4 | Hours-of-sun heatmap (threaded aggregation, horticultural bands) | [#259](https://github.com/cofade/open-garden-planner/issues/259) | ✅ v1.24.7 |
 | US-E5 | 3D engine spike — GO/NO-GO, ADR-038 | [#260](https://github.com/cofade/open-garden-planner/issues/260) | ✅ v1.24.7 — **GO: PyQt6-3D** (frozen-exe gate passed) |
-| US-E6 | 3D view MVP (extruded footprints, orbit camera, solar light) | [#261](https://github.com/cofade/open-garden-planner/issues/261) | In review |
+| US-E6 | 3D view MVP (extruded footprints, orbit camera, solar light) | [#261](https://github.com/cofade/open-garden-planner/issues/261) | ✅ v1.24.8 |
 | US-E7 | First-person walkthrough | [#262](https://github.com/cofade/open-garden-planner/issues/262) | In review |
 | US-E8 | Plant growth-over-time visualization | [#263](https://github.com/cofade/open-garden-planner/issues/263) | In review |
 | US-E9 | *(Optional)* AI asset-generation dev tooling | [#264](https://github.com/cofade/open-garden-planner/issues/264) | In review |

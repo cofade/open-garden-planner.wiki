@@ -401,7 +401,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | US-E1 | Solar position engine (Qt-free NOAA/Meeus `core/solar.py`) | [#256](https://github.com/cofade/open-garden-planner/issues/256) | ✅ v1.24.5 |
 | US-E2 | Object height property (additive metadata + resolver + panel field) | [#257](https://github.com/cofade/open-garden-planner/issues/257) | ✅ v1.24.5 |
 | US-E3 | 2D analytic shadow overlay + sun date/time control | [#258](https://github.com/cofade/open-garden-planner/issues/258) | ✅ v1.24.6 |
-| US-E4 | Hours-of-sun heatmap (threaded aggregation, horticultural bands) | [#259](https://github.com/cofade/open-garden-planner/issues/259) | ✅ v1.24.7 |
+| US-E4 | Hours-of-sun heatmap — smooth cool→warm ramp with labeled hourly contour lines ([#276](https://github.com/cofade/open-garden-planner/issues/276) redesign) | [#259](https://github.com/cofade/open-garden-planner/issues/259) | ✅ v1.24.7 · redesign v1.24.11 |
 | US-E5 | 3D engine spike — GO/NO-GO, ADR-038 | [#260](https://github.com/cofade/open-garden-planner/issues/260) | ✅ v1.24.7 — **GO: PyQt6-3D** (frozen-exe gate passed) |
 | US-E6 | 3D view MVP (extruded footprints, orbit camera, solar light) | [#261](https://github.com/cofade/open-garden-planner/issues/261) | ✅ v1.24.8 |
 | US-E7 | First-person walkthrough | [#262](https://github.com/cofade/open-garden-planner/issues/262) | ✅ v1.24.9 |

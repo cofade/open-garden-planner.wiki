@@ -406,7 +406,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | US-E6 | 3D view MVP (extruded footprints, orbit camera, solar light) | [#261](https://github.com/cofade/open-garden-planner/issues/261) | ✅ v1.24.8 |
 | US-E7 | First-person walkthrough | [#262](https://github.com/cofade/open-garden-planner/issues/262) | ✅ v1.24.9 |
 | US-E8 | Plant growth-over-time visualization | [#263](https://github.com/cofade/open-garden-planner/issues/263) | ✅ v1.24.10 |
-| US-E9 | *(Optional)* AI asset-generation dev tooling | [#264](https://github.com/cofade/open-garden-planner/issues/264) | In review |
+| US-E9 | *(Optional)* Asset-forge dev tooling — house-style skill, tileability gate, procedural pilot textures | [#264](https://github.com/cofade/open-garden-planner/issues/264) | ✅ v1.24.12 |
 
 (Statuses flip to ✅ here as the corresponding PRs merge to master.)
 

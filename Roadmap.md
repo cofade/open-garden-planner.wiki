@@ -412,6 +412,15 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
+## Phase 15 — Visual Refresh
+
+| Package | Description | Issue | Status |
+| ------- | ----------- | ----- | ------ |
+| 1 | Themed iconography + modernized chrome — 72-icon runtime-tinted line set (Tabler v3.45.0 + bespoke, replaces the legacy per-tool colored SVGs from US-5.8/US-7.23), theme tokens/typography roles, live light↔dark switch everywhere, conformance + provenance gates | [#279](https://github.com/cofade/open-garden-planner/issues/279) | ✅ v1.25.0 |
+| 2 | Plant illustration redesign — unified style for all 108 species + 15 category SVGs | [#281](https://github.com/cofade/open-garden-planner/issues/281) | 🔜 planned |
+
+---
+
 ## Phase 15: Platform & Community (v2.1+) :crystal_ball:
 
 **Goal**: Extend the platform with community features, plugins, and cross-platform support.

@@ -417,7 +417,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | Package | Description | Issue | Status |
 | ------- | ----------- | ----- | ------ |
 | 1 | Themed iconography + modernized chrome — 72-icon runtime-tinted line set (Tabler v3.45.0 + bespoke, replaces the legacy per-tool colored SVGs from US-5.8/US-7.23), theme tokens/typography roles, live light↔dark switch everywhere, conformance + provenance gates | [#279](https://github.com/cofade/open-garden-planner/issues/279) | ✅ v1.25.0 |
-| 2 | Plant illustration redesign — unified style for all 108 species + 15 category SVGs | [#281](https://github.com/cofade/open-garden-planner/issues/281) | 🔜 planned |
+| 2 | Plant illustration redesign ("Lush Sprite") — all 123 plant SVGs procedurally generated (seeded archetype builders, byte-determinism + visual-weight gates, dome-foreshortened canopies, conifer whorls, clumped tufts; hedge texture regenerated in the same leaf style) | [#281](https://github.com/cofade/open-garden-planner/issues/281) | ✅ v1.26.0 |
 
 ---
 

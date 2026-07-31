@@ -17,8 +17,10 @@
 | **10** | **v1.8.6 – v1.8.12** | :white_check_mark: **Complete** | **Companion Planting & Crop Rotation** |
 | **11** | **v1.8.13+** | :white_check_mark: **Complete** | **Bed Interior Design, Visual Polish & Advanced 2D Tools** |
 | **12** | **v1.9.0 – v1.10.x** | :white_check_mark: **Complete** | **Weather & Smart Features** |
-| 13 | v2.0 | :crystal_ball: Future | 3D Visualization & Sun/Shade |
-| 14 | v2.1+ | :crystal_ball: Future | Platform & Community |
+| **13** | **v1.11 – v1.24.x** | :white_check_mark: **A–C complete, D: D1+D2.0 shipped** | **CAD Precision, Smart Features & Agent Integration** |
+| **14** | **v1.24.5 – v1.24.12** | :white_check_mark: **Complete** | **3D Visualization & Sun/Shade** |
+| **15** | **v1.25.0 – v1.26.0** | :clipboard: **Packages 1–2 shipped, 3 unscoped** | **Visual Refresh** |
+| 16 | — | :crystal_ball: Future | Platform & Community |
 
 ---
 
@@ -392,11 +394,11 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 14: 3D Visualization & Sun/Shade (v2.0) :hammer_and_wrench:
+## Phase 14: 3D Visualization & Sun/Shade :white_check_mark: Complete (v1.24.5 – v1.24.12)
 
-**Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that justifies a major version bump.
+**Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that was planned to justify a major version bump.
 
-**In progress — epic [#255](https://github.com/cofade/open-garden-planner/issues/255)** (planned 2026-07-19; slice order is deliberately 2D-first so the sun/shade value ships even if the 3D engine spike returns NO-GO):
+**Complete — epic [#255](https://github.com/cofade/open-garden-planner/issues/255) closed** (planned 2026-07-19; slice order was deliberately 2D-first so the sun/shade value would ship even if the 3D engine spike returned NO-GO — it returned GO):
 
 | US | Description | Issue | Status |
 |----|-------------|-------|--------|
@@ -410,7 +412,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | US-E8 | Plant growth-over-time visualization | [#263](https://github.com/cofade/open-garden-planner/issues/263) | ✅ v1.24.10 |
 | US-E9 | *(Optional)* Asset-forge dev tooling — house-style skill, tileability gate, procedural pilot textures | [#264](https://github.com/cofade/open-garden-planner/issues/264) | ✅ v1.24.12 |
 
-(Statuses flip to ✅ here as the corresponding PRs merge to master.)
+> **Note — no v2.0 bump.** All nine user stories shipped, but each PR merged under the CI default (patch), so Phase 14 landed across **v1.24.5 – v1.24.12** rather than as a v2.0 release. Whether to mint v2.0 deliberately or retire the framing is an open decision.
 
 ---
 
@@ -424,7 +426,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 15: Platform & Community (v2.1+) :crystal_ball:
+## Phase 16: Platform & Community (Future) :crystal_ball:
 
 **Goal**: Extend the platform with community features, plugins, and cross-platform support.
 

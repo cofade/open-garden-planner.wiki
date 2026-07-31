@@ -412,7 +412,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | US-E8 | Plant growth-over-time visualization | [#263](https://github.com/cofade/open-garden-planner/issues/263) | ✅ v1.24.10 |
 | US-E9 | *(Optional)* Asset-forge dev tooling — house-style skill, tileability gate, procedural pilot textures | [#264](https://github.com/cofade/open-garden-planner/issues/264) | ✅ v1.24.12 |
 
-> **Note — no v2.0 bump.** All nine user stories shipped, but each PR merged under the CI default (patch), so Phase 14 landed across **v1.24.5 – v1.24.12** rather than as a v2.0 release. Whether to mint v2.0 deliberately or retire the framing is an open decision.
+> **Decision — there is no v2.0.** All nine user stories shipped, but each PR merged under the CI default (patch), so Phase 14 landed across **v1.24.5 – v1.24.12** rather than as a v2.0 release. Reviewed at completion and deliberately left that way: the 3D view isn't (yet) prominent enough in day-to-day use to carry a major-version claim. Versioning stays continuous and CI-driven.
 
 ---
 

@@ -7,13 +7,13 @@ We welcome contributions! This project aims to be technically clean and attracti
 | Channel | Purpose |
 |---------|---------|
 | [GitHub Discussions](https://github.com/cofade/open-garden-planner/discussions) | Questions, ideas, feature requests, general chat — start here before opening an issue |
-| [Project Board](https://github.com/users/cofade/projects/1) | Kanban board with all open work items — pick a card from the **Todo** column |
-| [Issue Tracker](https://github.com/cofade/open-garden-planner/issues) | Bug reports and confirmed tasks |
+| [Issue Tracker](https://github.com/cofade/open-garden-planner/issues) | Bug reports and confirmed tasks — this is the authoritative list of open work |
+| [Roadmap](Roadmap) | Phases, user stories, and what is planned next |
 
 ## Getting Started
 
 1. Read the [Roadmap](Roadmap) and [Architecture](Architecture) to understand the vision
-2. Browse the [Project Board](https://github.com/users/cofade/projects/1) — items in the **Todo** column are ready to be picked up
+2. Browse the [Issue Tracker](https://github.com/cofade/open-garden-planner/issues) — anything open and unassigned is ready to be picked up
 3. Have a question or idea first? Post in [Discussions](https://github.com/cofade/open-garden-planner/discussions)
 4. Fork the repository and create a feature branch
 5. PRs must pass CI (tests, linting)

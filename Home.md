@@ -22,6 +22,5 @@ See the [Roadmap](Roadmap) for full details.
 - [GitHub Repository](https://github.com/cofade/open-garden-planner)
 - [Latest Release / Download](https://github.com/cofade/open-garden-planner/releases/latest)
 - [GitHub Discussions](https://github.com/cofade/open-garden-planner/discussions) — questions, ideas, and general chat
-- [Project Board](https://github.com/users/cofade/projects/1) — Kanban board with open work items
-- [Issue Tracker](https://github.com/cofade/open-garden-planner/issues)
+- [Issue Tracker](https://github.com/cofade/open-garden-planner/issues) — bug reports, confirmed tasks, and the list of open work
 - [License (GPLv3)](https://github.com/cofade/open-garden-planner/blob/master/LICENSE)

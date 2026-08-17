@@ -9,7 +9,6 @@
 **Community**
 
 - [Discussions](https://github.com/cofade/open-garden-planner/discussions)
-- [Project Board](https://github.com/users/cofade/projects/1)
 - [Issue Tracker](https://github.com/cofade/open-garden-planner/issues)
 
 **Links**

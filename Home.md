@@ -13,7 +13,7 @@ Open Garden Planner is an open-source desktop application that combines CAD-like
 
 ## Current Status
 
-Phases 1-10 complete (v1.8.x). Currently working on **Phase 11: Bed Interior Design, Visual Polish & Advanced 2D Tools**.
+Phases 1-15 complete (v1.27.x). Active development continues on the agent integration tools (Package D) and the plant-research features (Packages F/G).
 
 See the [Roadmap](Roadmap) for full details.
 

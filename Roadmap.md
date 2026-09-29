@@ -17,7 +17,7 @@
 | **10** | **v1.8.6 – v1.8.12** | :white_check_mark: **Complete** | **Companion Planting & Crop Rotation** |
 | **11** | **v1.8.13+** | :white_check_mark: **Complete** | **Bed Interior Design, Visual Polish & Advanced 2D Tools** |
 | **12** | **v1.9.0 – v1.10.x** | :white_check_mark: **Complete** | **Weather & Smart Features** |
-| **13** | **v1.11 – v1.27.11** | :white_check_mark: **A–C complete; D1 + D2.0–D2.6 shipped** | **CAD Precision, Smart Features & Agent Integration** |
+| **13** | **v1.11 – v1.28.2** | :white_check_mark: **A–C complete; D1 + D2.0–D2.7 + D3.1 shipped** | **CAD Precision, Smart Features & Agent Integration** |
 | **14** | **v1.24.5 – v1.24.12** | :white_check_mark: **Complete** | **3D Visualization & Sun/Shade** |
 | **15** | **v1.25.0 – v1.27.0** | :white_check_mark: **Complete** (Packages 1–3; epic [#284](https://github.com/cofade/open-garden-planner/issues/284)) | **Visual Refresh** |
 | 16 | — | :crystal_ball: Future | Platform & Community |
@@ -393,7 +393,7 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ## Phase 13: Agent Integration — Package D (MCP server, epic #237)
 
-**Goal**: Let AI agents (Claude, Cursor, any MCP client) work on a garden plan via an embedded Model Context Protocol server. D1 provides read/visualise/export; D2.0–D2.5 provide the token-gated domain write surface and global history; D2.6 completed the D2 tool layer in v1.27.11 (PR #361); D3 domain intelligence remains.
+**Goal**: Let AI agents (Claude, Cursor, any MCP client) work on a garden plan via an embedded Model Context Protocol server. D1 provides read/visualise/export; D2.0–D2.5 provide the token-gated domain write surface and global history; D2.6 completed the D2 tool layer in v1.27.11 (PR #361); D2.7 closed the D2 loop with `get_history` and D3.1 delivered the first domain intelligence, both in v1.28.2 (PR #370). Remaining: D3.2–D3.4 (#331–#333).
 
 | Status | US | Description |
 |--------|----|-------------|
@@ -416,6 +416,8 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | ✅ | #311 | **Data attribution & licence notice** (v1.28.1, PR #368) — `license` + `attribution` objects in all bundled data files, "Data Sources & Licenses" section in About dialog, licence line in Plant Details. Closes the CC BY-SA compliance gap. |
 | ✅ | #317 | **Plant profile header** (v1.28.1, PR #368) — thumbnail, description, external links (Wikipedia/PFAF/POWO) in Plant Details with off-thread fetching and disk caching. |
 | ✅ | #318 | **Permapeople companions fetch** (v1.28.1, PR #368) — `get_companions()` with pagination, local cache, three-tier companion service (bundled → custom → provider). |
+| ✅ | D2.7 | **History introspection** (#362, v1.28.2, PR #370) — unauthenticated read-only `get_history` reports `undo_depth` / `redo_depth` / `next_undo_text` / `next_redo_text` from the same global LIFO stack Ctrl+Z mutates, and never mutates it. This makes two of D2's core invariants machine-checkable with no human reading a menu: "one call = one undo step" and "a refusal leaves the scene **and** the stack untouched" — the second was previously invisible, because a write that pushed a command while leaving the scene byte-identical passed every available check. Qt-free (`agent_api/history.py`, behind a Protocol). |
+| ✅ | D3.1 | **Companion / domain-intelligence tools** (#319, v1.28.2, PR #370) — unauthenticated read-only `suggest_companions` / `find_compatible_sets` / `find_sets_for_bed` / `check_placement`, the `plan-polyculture-bed` prompt, and a Companion-panel "Suggest a compatible set…" action. Sets are maximal Bron–Kerbosch cliques over the beneficial-companion graph with antagonist pairs as hard exclusions. **The panel and the prompt do not pass the bed as `must_include`** — that is measurably wrong, because Bron–Kerbosch emits only *maximal* cliques, so the call returns 0 sets for 91% of two-plant and 100% of three-plant beds; `find_sets_for_bed()` instead ranks sets by how much of the bed they keep and names the plants that clash. `check_placement` resolves the bed itself and reports `unknown_bed` for anything that is not a plant-parent type rather than a clean-looking `neutral`; spacing/soil are `null` (use `get_diagnostics`). Eight senior-review rounds; the last two found defects a fully green suite could not see. |
 
 ---
 

@@ -422,6 +422,20 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
+## Manual-pass follow-up: four defects (#373, #377, #378, #380)
+
+Shipped together in one PR. Four defects found while dogfooding the agent tooling and the D3.2 manual pass, each invisible to a green suite for a structural reason.
+
+| Status | Issue | Description |
+| ------ | ----- | ----------- |
+| ✅ | [#377](https://github.com/cofade/open-garden-planner/issues/377) | **Tool previews drew behind beds.** Shape-tool previews kept Qt's default `z = 0` while real items get a derived z inside `(0, 100)`, so a preview was invisible over any bed it overlapped. New `core/tools/preview_z.py` holds the reserved band (999–1002, below the minimap's 10000 cutoff) for the eleven modules that build a preview. The issue's own module list was wrong (it omitted `construction_tool.py`), so a drift-guard test re-derives the set from source. §8.25.6, §11.4.2. |
+| ✅ | [#378](https://github.com/cofade/open-garden-planner/issues/378) | **Crop Rotation panel ignored an existing succession plan.** The panel now shows a display-only **"Planned This Season"** section (planned crops with their botanical family, clearly not history) and names the gap when there is a plan but no history. `CropRotationService` is deliberately untouched — feeding the plan into `get_recommendation` would change the 3-year cooldown for every caller (the rejected option). ADR-036 addendum. |
+| ✅ | [#373](https://github.com/cofade/open-garden-planner/issues/373) | **Shutdown waited ~10 s for the Agent API thread.** Measured: 0.19 s without a client, 10.03 s with an MCP client holding the SSE stream open (uvicorn's graceful shutdown waits for that connection). `force_exit` alone does **not** fix it; `stop()` now escalates: a graceful `should_exit` first (quiet, ~0.2 s with no client), then — only if the thread outlasts 1 s — force-exit, cancel the loop's tasks and stop the loop (→ about 1.3–2.2 s with a client streaming). §11.4.2. |
+| ✅ | [#380](https://github.com/cofade/open-garden-planner/issues/380) | **Agent writes were not canvas-clamped.** The rule now lives in Qt-free `core/canvas_bounds.py`, called by the canvas-view clamp paths and the agent create/move paths (with a parity test; the properties panel, mirror tool and resize handle still carry their own copies), so an object cannot be created or moved fully off-plan. Adds `ObjectRef.outside_canvas` + a `get_diagnostics` kind for objects already saved off-plan. Deliberate reversal of the "stage just off-plan" rationale; vertex writes are flag-only. ADR-036 addendum, FR-AGENT-26. |
+
+---
+
+
 ## Phase 14: 3D Visualization & Sun/Shade :white_check_mark: Complete (v1.24.5 – v1.24.12)
 
 **Goal**: Full three-dimensional garden view with sun/shade simulation — the milestone that was planned to justify a major version bump.

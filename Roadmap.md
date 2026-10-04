@@ -17,7 +17,7 @@
 | **10** | **v1.8.6 – v1.8.12** | :white_check_mark: **Complete** | **Companion Planting & Crop Rotation** |
 | **11** | **v1.8.13+** | :white_check_mark: **Complete** | **Bed Interior Design, Visual Polish & Advanced 2D Tools** |
 | **12** | **v1.9.0 – v1.10.x** | :white_check_mark: **Complete** | **Weather & Smart Features** |
-| **13** | **v1.11 – v1.28.2** | :white_check_mark: **A–C complete; D1 + D2.0–D2.7 + D3.1 shipped** | **CAD Precision, Smart Features & Agent Integration** |
+| **13** | **v1.11 – v1.29.1** | :white_check_mark: **Complete (Packages A–D)** | **CAD Precision, Smart Features & Agent Integration** |
 | **14** | **v1.24.5 – v1.24.12** | :white_check_mark: **Complete** | **3D Visualization & Sun/Shade** |
 | **15** | **v1.25.0 – v1.27.0** | :white_check_mark: **Complete** (Packages 1–3; epic [#284](https://github.com/cofade/open-garden-planner/issues/284)) | **Visual Refresh** |
 | 16 | — | :crystal_ball: Future | Platform & Community |
@@ -392,9 +392,9 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 
 ---
 
-## Phase 13: Agent Integration — Package D (MCP server, epic #237)
+## Phase 13: Agent Integration — Package D (MCP server, epic #237) — Complete (v1.29.1, PR #382)
 
-**Goal**: Let AI agents (Claude, Cursor, any MCP client) work on a garden plan via an embedded Model Context Protocol server. D1 provides read/visualise/export; D2.0–D2.5 provide the token-gated domain write surface and global history; D2.6 completed the D2 tool layer in v1.27.11 (PR #361); D2.7 closed the D2 loop with `get_history` and D3.1 delivered the first domain intelligence, both in v1.28.2 (PR #370). Remaining: D3.2–D3.4 (#331–#333).
+**Goal**: Let AI agents (Claude, Cursor, any MCP client) work on a garden plan via an embedded Model Context Protocol server. D1 provides read/visualise/export; D2.0–D2.5 provide the token-gated domain write surface and global history; D2.6 completed the D2 tool layer in v1.27.11 (PR #361); D2.7 closed the D2 loop with `get_history` and D3.1 delivered the first domain intelligence, both in v1.28.2 (PR #370); D3.2 added succession in v1.28.4 (PR #374); **D3.3 (#332) and D3.4 (#333) shipped in v1.29.1 via PR #382, completing Package D and closing epic #237.** Owner approved release after plan/PR review and agent-driven live QA. The preexisting German amendment-task naming gap is tracked in #408. The write-enabled surface is 57 tools, 5 resources and 6 prompts.
 
 | Status | US | Description |
 |--------|----|-------------|
@@ -420,6 +420,29 @@ Full user stories and technical details: see [`docs/roadmap.md`](https://github.
 | ✅ | D2.7 | **History introspection** (#362, v1.28.2, PR #370) — unauthenticated read-only `get_history` reports `undo_depth` / `redo_depth` / `next_undo_text` / `next_redo_text` from the same global LIFO stack Ctrl+Z mutates, and never mutates it. This makes two of D2's core invariants machine-checkable with no human reading a menu: "one call = one undo step" and "a refusal leaves the scene **and** the stack untouched" — the second was previously invisible, because a write that pushed a command while leaving the scene byte-identical passed every available check. Qt-free (`agent_api/history.py`, behind a Protocol). |
 | ✅ | D3.1 | **Companion / domain-intelligence tools** (#319, v1.28.2, PR #370) — unauthenticated read-only `suggest_companions` / `find_compatible_sets` / `find_sets_for_bed` / `check_placement`, the `plan-polyculture-bed` prompt, and a Companion-panel "Suggest a compatible set…" action. Sets are maximal Bron–Kerbosch cliques over the beneficial-companion graph with antagonist pairs as hard exclusions. **The panel and the prompt do not pass the bed as `must_include`** — that is measurably wrong, because Bron–Kerbosch emits only *maximal* cliques, so the call returns 0 sets for 91% of two-plant and 100% of three-plant beds; `find_sets_for_bed()` instead ranks sets by how much of the bed they keep and names the plants that clash. `check_placement` resolves the bed itself and reports `unknown_bed` for anything that is not a plant-parent type rather than a clean-looking `neutral`; spacing/soil are `null` (use `get_diagnostics`). Eight senior-review rounds; the last two found defects a fully green suite could not see. |
 | ✅ | D3.2 | **Succession tools** (#331, v1.28.4, PR #374) — unauthenticated read-only `get_succession_plan` / `find_succession_gaps` / `suggest_succession` plus the token-gated `set_succession_plan`, and the `plan-succession` prompt. **First agent write into `ProjectData` rather than the scene graph**: no geometry, no badge, no `geometry_apply.py` - the canvas refresh is inherited from the existing `succession_plans_changed` signal chain instead of a duplicated call, and every refusal leaves both the plan **and** the undo stack untouched. Ships four corrections to the issue's own spec: there are **four** season segments (`early_spring`/`late_spring`/`summer`/`fall`), not three; the no-location month-based fallback was **extracted** from the succession dialog into `models/succession.py` so the GUI and an agent cannot disagree; bed resolution uses `is_bed_type`, so a TRELLIS is refused; and the within-plan rotation rule is new logic, because `CropRotationService.check_plant_placement` only compares against `records[0]` and succession entries never enter rotation history (the cross-year cooldown IS reused). `fits_window` reports "too slow" and "maturity unknown" alike; a too-slow candidate is returned ranked last, never dropped. No `FILE_VERSION` change. ADR-034/036 addenda, FR-AGENT-25. |
+| ✅ | D3.3 | **Calendar & task tools** (#332, v1.29.1, PR #382) — unauthenticated read-only `get_tasks` / `get_task_calendar`, token-gated `add_manual_task` / `edit_manual_task` / `delete_manual_task`, and the `plan-my-week` prompt. **The whole seven-generator task engine becomes agent-reachable for the first time.** Each task carries the generator's own fields plus the render-time `urgency` (from `classify_urgency`, never re-implemented) and the `status` from the shared store the Tasks tab reads. **Carries the D3 localisation decision**, stated once for both D3 stories: machine keys (`task_id`/`task_type`/`source`) are stable English; `title`/`notes` are display strings in the user's UI language. Three corrections to the issue's own spec shipped with it: `Task.source` has **six** values for seven generators (both soil generators emit `soil`, so `task_type` carries what `source` cannot); `build_plan_state` needed a `today` parameter for reproducibility at all, since only it called `date.today()`; and **agent task-status mutation is refused** — `set_task_status` is not a command, so exposing it would make it the one agent write a single Ctrl+Z cannot reverse. Generated tasks are refused by name on edit/delete. `status` hiding matches `tasks_view` exactly (`archived` + `dismissed`), so the agent is not a third surface disagreeing with the other two. FR-AGENT-27. |
+| ✅ | D3.4 | **Soil amendment tools** (#333, v1.29.1, PR #382) — unauthenticated read-only `get_soil_status` / `recommend_amendments` / `get_soil_mismatches`, token-gated `record_soil_test`, and the `plan-soil-amendments` prompt. **Not a pure wrapper, and the issue misdescribed the localisation problem**: it blamed amendment *names*, but those are bilingual *data* (`Amendment.name`/`name_de`) with a stable `id`. The real gap was narrower and sharper — `get_mismatched_plants`' reason sentences were `translate`-only prose with **no machine key**. That is now one canonical `(reason_code, display_text)` builder, with `get_mismatched_plants` reduced to a projection so both in-app callers are untouched. Three further corrections: the parameters are named `n_level`/`p_level`/`k_level` after the model (a name that states its scale is the cheapest guard) and the secondaries the issue omitted are added, because `_NUTRIENT_KINDS` reasons over all six; the ranges are **per-nutrient** (`k_level` is `1–4`, the kit has no K0; secondaries `0–2`), so one shared range check would be wrong; and **lab ppm is refused by name** because nothing in `services/` reads `*_ppm` and no conversion exists (US-12.10c), so a ppm-only record would report UNKNOWN health while looking complete. Also: `health_level` rates pH/N/P/K only and returns the **overall** rating for an unrecognised parameter, so a secondary reports `health_level: null` rather than the bed's health mislabelled as calcium's; and `record_source` (`bed`/`global`/`none`) is reported because `get_effective_record` applies its hierarchy invisibly. FR-AGENT-28. |
+| ✅ | #237 | **Epic closed — Package D complete.** D1 (read/visualise/export), D2.0–D2.7 (the token-gated write layer plus history) and D3.1–D3.4 (domain intelligence + guided prompts) are all shipped: **57 tools, 5 resources, 6 prompts**. No `FILE_VERSION` change was needed at any point. |
+
+---
+
+## Packages F & G — Permaculture & Polyculture, and Plant Data Quality
+
+> Nine issues from the permapeople.org research session. Membership and order live in the
+> `> Package map & order` blockquote at the head of each issue, which is the most current
+> statement of each package's shape. **GitHub outranks this table.** Full rows are in
+> `docs/roadmap.md`; the section headers were added in the D3.3/D3.4 package because nine
+> filed issues — three of them shipped — had no roadmap presence at all.
+
+| Status | US | Description |
+|--------|----|-------------|
+| 📋 | **F1** (#312) | Permaculture layer + plant function tags on species. **Foundation of Package F — do first.** F2 and parts of F3/F5 depend on it. |
+| 📋 | **F2** (#313) | Plant guilds — guild templates, canvas membership, missing-role diagnostic. After F1. |
+| 📋 | **F3** (#314) | Sun-requirement × computed hours-of-sun diagnostic + canvas badge. Independent. |
+| 📋 | **F4** (#315) | Plan timeline scrubber — `removal_date` + plan-state-at-date visibility. Independent. |
+| 📋 | **F5** (#316) | Bundled example-plan gallery + template export/import. **Last.** |
+| ✅ | **G1–G3** (#311, #317, #318) | Data attribution & licence, plant profile header, Permapeople companions fetch. Shipped v1.28.1 (PR #368). |
+| 📋 | **G4** (#320) | Plant favourites & named collections — Plant Lists panel with drag-to-canvas and JSON import/export. The last open item in Package G. |
 
 ---
 
@@ -436,6 +459,11 @@ Shipped together in one PR. Four defects found while dogfooding the agent toolin
 
 ---
 
+
+D3.3/D3.4 review and frozen-client verification corrected soil response envelopes,
+annual/cross-year task generation, missing propagation, global-record staleness,
+German amendment names and numeric input coercion. Real-client integration tests
+use the production provider graph. Manual testing remains the final release gate.
 
 ## Phase 14: 3D Visualization & Sun/Shade :white_check_mark: Complete (v1.24.5 – v1.24.12)
 

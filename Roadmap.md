@@ -31,6 +31,7 @@
 | ID   | Description            | Status |
 |------|------------------------|--------|
 | DI-1 | SAST pipeline (Bandit) | :white_check_mark: |
+| DI-2 | Repository audit 2026-10: snapshot report, living debt register (ADR-047), epic #392 | :arrows_counterclockwise: |
 
 ---
 

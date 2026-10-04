@@ -32,6 +32,7 @@
 |------|------------------------|--------|
 | DI-1 | SAST pipeline (Bandit) | :white_check_mark: |
 | DI-2 | Repository audit 2026-10: snapshot report, living debt register (ADR-047), epic #392 | :arrows_counterclockwise: |
+| DI-3 | i18n blind-spot hardening: unique `TRANSLATIONS` keys, shared active-language resolver, full-tree ruff (issues #393/#408/#410, v1.29.2) | :white_check_mark: |
 
 ---
 

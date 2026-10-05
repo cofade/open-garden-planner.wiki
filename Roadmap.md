@@ -21,6 +21,7 @@
 | **14** | **v1.24.5 – v1.24.12** | :white_check_mark: **Complete** | **3D Visualization & Sun/Shade** |
 | **15** | **v1.25.0 – v1.27.0** | :white_check_mark: **Complete** (Packages 1–3; epic [#284](https://github.com/cofade/open-garden-planner/issues/284)) | **Visual Refresh** |
 | 16 | — | :crystal_ball: Future | Platform & Community |
+| **17** | **v1.29.3+** | :arrows_counterclockwise: **In progress (L0 ✅ GO, ADR-048)** | **Living Garden 3D** |
 
 ---
 

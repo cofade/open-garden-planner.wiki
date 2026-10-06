@@ -500,6 +500,26 @@ use the production provider graph. Manual testing remains the final release gate
 
 ---
 
+---
+
+## Task-date correctness + audit P1 cluster (shipped)
+
+Six issues from two sources — three correctness bugs found by the ADR-048 L0 senior reviews, three effort-S items from the 2026-10 repository audit (both audit P0s were already closed).
+
+| # | Title | Outcome |
+|---|-------|---------|
+| [#414](https://github.com/cofade/open-garden-planner/issues/414) | GUI task surfaces miss every frost-relative window anchored on another year's frost (TD-037) | Every GUI surface routes through one shared multi-anchor entry point |
+| [#415](https://github.com/cofade/open-garden-planner/issues/415) | Propagation editor saves steps in the wrong year | Editor shows real dates; inverted overrides ignored, never destroyed |
+| [#416](https://github.com/cofade/open-garden-planner/issues/416) | Harvest offsets are read two ways | Documentation made true; row conversion split out to [#418](https://github.com/cofade/open-garden-planner/issues/418) |
+| [#396](https://github.com/cofade/open-garden-planner/issues/396) | Agent API: make Host/Origin (DNS-rebinding) validation explicit (TD-012) | `TransportSecuritySettings` configured by OGP; floor `mcp>=1.23` |
+| [#395](https://github.com/cofade/open-garden-planner/issues/395) | Array tools have zero coverage behind their modal dialogs (TD-013) | 13 integration tests; **215 statements newly covered** (321 of 325 never ran before, 106 still do not), per the committed `scripts/measure_array_tool_coverage.py` |
+| [#398](https://github.com/cofade/open-garden-planner/issues/398) | Skills contradict `ci.yml` / `server.py` / `docs/09` (TD-015) | Four statements corrected in both skill trees + a drift guard |
+
+**The headline fix.** The Tasks tab, the planting-calendar dashboard and the Gantt each anchored their task windows on the *current year's* last spring frost, while the agent anchored on every year that could reach the date. Measured over 64 bundled species × 6 frost dates × every day of 2026: **1,849 (task, frost-date, day) cases the GUI missed; 0 after the fix**, with 0 surplus tasks. A southern plan (20 September frost) put a tomato harvest at 29 Nov 2026 – 7 Feb 2027, so on 1 January 2027 a tomato-only plan read *"No tasks — you're all caught up."*
+
+**New decisions**: ADR-049 (frost-date semantics — one parser, `02-29` substituted as 1 March in a non-leap year) and an ADR-029 addendum (multi-anchor task surfaces).
+
+**Known limitation**: garlic's harvest WINDOW lands about three months LATE (October, not July) under *both* readings of the bundled data \u2014 its row fits the frost-relative reading on maturity (182 d against a stated 180-210), so it was never evidence against that reading; the row is wrong about the crop. The correction is [#418](https://github.com/cofade/open-garden-planner/issues/418), which needs a cited horticultural source per row.
 ## Phase 16: Platform & Community (Future) :crystal_ball:
 
 **Goal**: Extend the platform with community features, plugins, and cross-platform support.

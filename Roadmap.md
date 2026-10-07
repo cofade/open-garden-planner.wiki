@@ -502,7 +502,7 @@ use the production provider graph. Manual testing remains the final release gate
 
 ---
 
-## Task-date correctness + audit P1 cluster (shipped)
+## Task-date correctness + audit P1 cluster — **shipped v1.29.5** (PR [#419](https://github.com/cofade/open-garden-planner/pull/419))
 
 Six issues from two sources — three correctness bugs found by the ADR-048 L0 senior reviews, three effort-S items from the 2026-10 repository audit (both audit P0s were already closed).
 

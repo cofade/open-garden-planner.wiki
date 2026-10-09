@@ -1,17 +1,21 @@
 **Open Garden Planner**
 
 - [Home](Home)
-- [Development Roadmap](Roadmap)
-- [Installation Guide](Installation)
-- [Architecture Overview](Architecture)
+- [Roadmap](Roadmap)
+- [Installation](Installation)
+- [Architecture](Architecture)
 - [Contributing](Contributing)
 
 **Community**
 
+- [Contribution guide](https://github.com/cofade/open-garden-planner/blob/master/CONTRIBUTING.md)
+- [Code of Conduct](https://github.com/cofade/open-garden-planner/blob/master/CODE_OF_CONDUCT.md)
+- [Security](https://github.com/cofade/open-garden-planner/blob/master/SECURITY.md)
+- [Accessibility](https://github.com/cofade/open-garden-planner/blob/master/ACCESSIBILITY.md)
 - [Discussions](https://github.com/cofade/open-garden-planner/discussions)
-- [Issue Tracker](https://github.com/cofade/open-garden-planner/issues)
+- [Issues](https://github.com/cofade/open-garden-planner/issues)
 
-**Links**
+**Downloads and source**
 
-- [GitHub Repository](https://github.com/cofade/open-garden-planner)
-- [Latest Release](https://github.com/cofade/open-garden-planner/releases/latest)
+- [Latest release](https://github.com/cofade/open-garden-planner/releases/latest)
+- [Repository](https://github.com/cofade/open-garden-planner)

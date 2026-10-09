@@ -1,26 +1,35 @@
 # Open Garden Planner Wiki
 
-**Precision garden planning for passionate gardeners who value independence and transparency.**
+Open Garden Planner is a free desktop application for garden planning with metric precision.
+It combines a 2D canvas, plant records, garden tasks, exports, and a 3D view.
 
-Open Garden Planner is an open-source desktop application that combines CAD-like metric accuracy with garden-specific features. Plan your garden with centimeter precision, track plants with rich metadata, and export to standard formats.
+## Start here
 
-## Quick Links
+- [Installation](Installation): download, verify, and install the application.
+- [Roadmap](Roadmap): shipped features and planned work.
+- [Architecture](Architecture): the main subsystems and detailed technical documentation.
+- [Contributing](Contributing): development and contribution guidance.
 
-- **[Development Roadmap](Roadmap)** - Phases, user stories, and progress tracking
-- **[Installation Guide](Installation)** - How to install and run the application
-- **[Architecture Overview](Architecture)** - Technical documentation and design decisions
-- **[Contributing](Contributing)** - How to contribute to the project
+## Current status
 
-## Current Status
+The **9 October 2026** documentation audit used **v1.29.6** as its release baseline.
+Phases 1–15 and Phase 13 Packages A–D are complete.
+Package G's attribution, plant profiles, and provider companion data (G1–G3) shipped in v1.28.1.
+Package G is complete: G4, plant favourites and collections, merged in [PR #421](https://github.com/cofade/open-garden-planner/pull/421).
+Package F remains planned.
 
-Phases 1-15 complete (v1.27.x). Active development continues on the agent integration tools (Package D) and the plant-research features (Packages F/G).
+Phase 17's L0 investigation is complete with a **GO** decision. L1 is next.
+The shipped 3D view still uses **Qt 3D**. Qt Quick 3D remains a dormant spike until L1 delivers the replacement.
 
-See the [Roadmap](Roadmap) for full details.
+Use the [latest release](https://github.com/cofade/open-garden-planner/releases/latest)
+for the current version. The [canonical roadmap](https://github.com/cofade/open-garden-planner/blob/master/docs/roadmap.md)
+owns phase status. [Open issues](https://github.com/cofade/open-garden-planner/issues) own the work list.
 
-## Community & Resources
+## Community
 
-- [GitHub Repository](https://github.com/cofade/open-garden-planner)
-- [Latest Release / Download](https://github.com/cofade/open-garden-planner/releases/latest)
-- [GitHub Discussions](https://github.com/cofade/open-garden-planner/discussions) — questions, ideas, and general chat
-- [Issue Tracker](https://github.com/cofade/open-garden-planner/issues) — bug reports, confirmed tasks, and the list of open work
-- [License (GPLv3)](https://github.com/cofade/open-garden-planner/blob/master/LICENSE)
+- [Discussions](https://github.com/cofade/open-garden-planner/discussions): public questions and ideas.
+- [Issues](https://github.com/cofade/open-garden-planner/issues): bugs and confirmed tasks.
+- [Code of Conduct](https://github.com/cofade/open-garden-planner/blob/master/CODE_OF_CONDUCT.md): behaviour and abuse reporting.
+- [Security](https://github.com/cofade/open-garden-planner/blob/master/SECURITY.md): private vulnerability reports.
+- [Accessibility](https://github.com/cofade/open-garden-planner/blob/master/ACCESSIBILITY.md): current support and known barriers.
+- [Repository](https://github.com/cofade/open-garden-planner) and [licence](https://github.com/cofade/open-garden-planner/blob/master/LICENSE).

@@ -1,76 +1,26 @@
 # Contributing
 
-We welcome contributions! This project aims to be technically clean and attractive for both users and contributors.
+The repository's [CONTRIBUTING.md](https://github.com/cofade/open-garden-planner/blob/master/CONTRIBUTING.md)
+owns contribution instructions, setup, quality checks, testing, translations, and review requirements.
+Use that guide rather than a second copy of development commands here.
 
-## Community Channels
+## Choose work
 
-| Channel | Purpose |
-|---------|---------|
-| [GitHub Discussions](https://github.com/cofade/open-garden-planner/discussions) | Questions, ideas, feature requests, general chat — start here before opening an issue |
-| [Issue Tracker](https://github.com/cofade/open-garden-planner/issues) | Bug reports and confirmed tasks — this is the authoritative list of open work |
-| [Roadmap](Roadmap) | Phases, user stories, and what is planned next |
+- Read the [Roadmap](Roadmap) and [Architecture](Architecture).
+- Browse [open issues](https://github.com/cofade/open-garden-planner/issues) for confirmed work.
+- Use [Discussions](https://github.com/cofade/open-garden-planner/discussions) for public questions and ideas.
+- Coordinate in the issue before starting substantial work.
 
-## Getting Started
+AI-assisted contributions are welcome. Contributors remain responsible for the changes and their evidence.
+Every user story requires an end-to-end integration test. Bug fixes need an appropriate regression test.
+Documentation changes require documentation checks, not an unrelated UI test.
 
-1. Read the [Roadmap](Roadmap) and [Architecture](Architecture) to understand the vision
-2. Browse the [Issue Tracker](https://github.com/cofade/open-garden-planner/issues) — anything open and unassigned is ready to be picked up
-3. Have a question or idea first? Post in [Discussions](https://github.com/cofade/open-garden-planner/discussions)
-4. Fork the repository and create a feature branch
-5. PRs must pass CI (tests, linting)
+## Community policies
 
-## Development Setup
+- [Code of Conduct](https://github.com/cofade/open-garden-planner/blob/master/CODE_OF_CONDUCT.md)
+- [Security policy](https://github.com/cofade/open-garden-planner/blob/master/SECURITY.md)
+- [Accessibility statement](https://github.com/cofade/open-garden-planner/blob/master/ACCESSIBILITY.md)
+- [Project licence](https://github.com/cofade/open-garden-planner/blob/master/LICENSE)
 
-```bash
-git clone https://github.com/cofade/open-garden-planner.git
-cd open-garden-planner
-python -m venv venv
-venv\Scripts\activate     # Windows
-pip install -e .
-```
-
-## Running Tests & Linting
-
-```bash
-# Run tests
-python -m pytest tests/ -v
-
-# Lint
-python -m ruff check src/
-```
-
-## Branch & Commit Conventions
-
-- **Branch naming**: `feature/US-X.X-short-description`
-- **Commit messages**: `feat(US-X.X): Description` for features, `fix: Description` for bug fixes
-
-## Testing Requirements
-
-**Every pull request must include an integration test. No exceptions.**
-
-- **Unit tests** (`tests/unit/`) — cover pure business logic (geometry, commands, services)
-- **UI/widget tests** (`tests/ui/`) — cover dialog and panel widget state
-- **Integration tests** (`tests/integration/`) — cover full UI workflows; **required for every new feature**
-
-### Integration test pattern
-
-```python
-# Activate tool → simulate gesture → assert scene state
-canvas.set_active_tool(ToolType.RECTANGLE)
-tool = canvas.tool_manager.active_tool
-tool.mouse_press(event, QPointF(100, 100))
-tool.mouse_move(event, QPointF(400, 300))
-tool.mouse_release(event, QPointF(400, 300))
-
-rects = [i for i in canvas.scene().items() if isinstance(i, RectangleItem)]
-assert len(rects) == 1
-```
-
-See `docs/08-crosscutting-concepts/` section 8.10 for the full integration test guide.
-
-## AI-Assisted Development
-
-**AI-assisted development is welcome.** Feel free to use Claude Code, GitHub Copilot, Cursor, or other AI-powered coding tools. We care about the quality of the result, not how you got there. Just ensure every contribution includes the required integration test (see above).
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the [GPLv3](https://github.com/cofade/open-garden-planner/blob/master/LICENSE).
+Discussions and ordinary issues are public. Private abuse reports go to GitHub Support.
+Private vulnerability reports use the separate GitHub security form and go to repository maintainers.

@@ -1,58 +1,37 @@
 # Architecture Overview
 
-Open Garden Planner follows the [arc42](https://arc42.org/) architecture documentation template.
+Open Garden Planner uses Python, PyQt6, and QGraphicsView/Scene for the 2D canvas.
+Its detailed architecture follows [arc42](https://arc42.org/).
 
-## Tech Stack
+## Main subsystems
 
-- **Python 3.11+** with **PyQt6** for desktop UI
-- **QGraphicsView/Scene** for hardware-accelerated 2D canvas
-- **Trefle.io / Perenual / Permapeople** APIs for plant species data
-- **pytest + pytest-qt** for testing
-- **ruff** for linting
+| Subsystem | Responsibility |
+|---|---|
+| Application | Main window, document lifecycle, settings, and UI state. |
+| Canvas and tools | Drawing, selection, snapping, constraints, annotations, layers, and item rendering. |
+| Commands and project data | Undo/redo, snapshots, shared serialization, clipboard data, and atomic plan loading. |
+| Garden models and services | Plant data, companion planting, crop rotation, succession, soil, weather, tasks, harvest, and journal records. |
+| Export services | Shared PNG, SVG, PDF, DXF, CSV, and shopping-list output used by GUI and Agent API surfaces. |
+| Agent API | Embedded loopback MCP server with main-thread dispatch. Reads and exports remain open locally. Editing requires explicit enablement and a token. |
+| Solar and shipped 3D | Qt-free solar, shadow, growth, and mesh calculations with a Qt 3D presentation adapter. |
+| Dormant Qt Quick 3D spike | Phase 17 L0 evidence implementation behind `--spike-q3d`. L1 will deliver the production replacement. |
 
-## Key Modules
+The shipped 3D view remains Qt 3D. Flat ground and the absence of engine shadow maps remain current limitations.
+The 2D analytic shadow and sun-hours calculations are separate from the 3D renderer's lighting.
 
-```
-src/open_garden_planner/
-├── app/application.py            # Main window (GardenPlannerApp)
-├── core/
-│   ├── commands.py               # Undo/redo command pattern
-│   ├── project.py                # Save/load, ProjectManager
-│   ├── object_types.py           # ObjectType enum, default styles
-│   ├── fill_patterns.py          # Texture/pattern rendering
-│   ├── plant_renderer.py         # Plant SVG loading & rendering
-│   ├── furniture_renderer.py     # Furniture/hedge SVG rendering
-│   ├── snapping.py               # Object snap system
-│   ├── alignment.py              # Align/distribute tools
-│   ├── i18n.py                   # Internationalization
-│   ├── geometry/                 # Point, Polygon, Rectangle primitives
-│   └── tools/                    # Drawing tools (select, rectangle, polygon, circle, etc.)
-├── ui/
-│   ├── canvas/                   # Canvas view, scene, and item classes
-│   ├── panels/                   # Sidebar panels (tools, properties, layers, plants)
-│   ├── dialogs/                  # Dialogs (new project, welcome, preferences)
-│   ├── widgets/toolbar.py        # Main toolbar
-│   └── theme.py                  # Light/dark theme system
-├── services/
-│   └── plant_api.py              # Plant database API integration
-└── resources/                    # Icons, textures, plant SVGs, translations
-```
+## Detailed documentation
 
-## Full Documentation
-
-Detailed architecture documentation is available in the repository:
-
-| Section | Description |
-|---------|-------------|
-| [Introduction & Goals](https://github.com/cofade/open-garden-planner/tree/master/docs/01-introduction-and-goals) | Vision, goals, target users |
-| [Constraints](https://github.com/cofade/open-garden-planner/tree/master/docs/02-constraints) | Technical/org constraints, licensing |
-| [Context & Scope](https://github.com/cofade/open-garden-planner/tree/master/docs/03-context-and-scope) | External APIs, plant API setup |
-| [Solution Strategy](https://github.com/cofade/open-garden-planner/tree/master/docs/04-solution-strategy) | Tech stack, design decisions |
-| [Building Block View](https://github.com/cofade/open-garden-planner/tree/master/docs/05-building-block-view) | Architecture layers, module structure |
-| [Runtime View](https://github.com/cofade/open-garden-planner/tree/master/docs/06-runtime-view) | Drawing, save/load, export flows |
-| [Deployment View](https://github.com/cofade/open-garden-planner/tree/master/docs/07-deployment-view) | Windows installer, CI/CD |
-| [Crosscutting Concepts](https://github.com/cofade/open-garden-planner/tree/master/docs/08-crosscutting-concepts) | Coordinate system, i18n, themes |
-| [Architecture Decisions](https://github.com/cofade/open-garden-planner/tree/master/docs/09-architecture-decisions) | ADRs for key technical choices |
-| [Quality Requirements](https://github.com/cofade/open-garden-planner/tree/master/docs/10-quality-requirements) | Performance targets, testing |
-| [Risks & Technical Debt](https://github.com/cofade/open-garden-planner/tree/master/docs/11-risks-and-technical-debt) | Open questions, risks |
-| [Glossary](https://github.com/cofade/open-garden-planner/tree/master/docs/12-glossary) | Terms, keyboard shortcuts |
+| Document | Purpose |
+|---|---|
+| [Introduction](https://github.com/cofade/open-garden-planner/tree/master/docs/01-introduction-and-goals) | Goals and audience. |
+| [Constraints](https://github.com/cofade/open-garden-planner/tree/master/docs/02-constraints) | Platform and licensing constraints. |
+| [Context](https://github.com/cofade/open-garden-planner/tree/master/docs/03-context-and-scope) | External systems and providers. |
+| [Strategy](https://github.com/cofade/open-garden-planner/tree/master/docs/04-solution-strategy) | Design approach. |
+| [Building blocks](https://github.com/cofade/open-garden-planner/tree/master/docs/05-building-block-view) | Modules and responsibilities. |
+| [Runtime](https://github.com/cofade/open-garden-planner/tree/master/docs/06-runtime-view) | Runtime flows. |
+| [Deployment](https://github.com/cofade/open-garden-planner/tree/master/docs/07-deployment-view) | Builds, CI, releases, and wiki publication. |
+| [Crosscutting concepts](https://github.com/cofade/open-garden-planner/tree/master/docs/08-crosscutting-concepts) | Shared invariants and testing policy. |
+| [Architecture decisions](https://github.com/cofade/open-garden-planner/tree/master/docs/09-architecture-decisions) | ADRs, including renderer and documentation decisions. |
+| [Quality](https://github.com/cofade/open-garden-planner/tree/master/docs/10-quality-requirements) | Quality goals and measured gates. |
+| [Risks and debt](https://github.com/cofade/open-garden-planner/tree/master/docs/11-risks-and-technical-debt) | Living debt register and lessons. |
+| [Glossary](https://github.com/cofade/open-garden-planner/tree/master/docs/12-glossary) | Terms and keyboard shortcuts. |

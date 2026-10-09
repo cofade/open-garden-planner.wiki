@@ -35,6 +35,41 @@
 | DI-2 | Repository audit 2026-10: snapshot report, living debt register (ADR-047), epic #392 | :arrows_counterclockwise: |
 | DI-3 | i18n blind-spot hardening: unique `TRANSLATIONS` keys, shared active-language resolver, full-tree ruff (issues #393/#408/#410, v1.29.2) | :white_check_mark: |
 | DI-4 | Serialization & Data Integrity Hardening: TextItem persistence, clipboard unification, background image placeholders, atomic plan loading (issues #394/#400/#397/#403, v1.29.4) | :white_check_mark: |
+| DI-5 | CI and release hardening: locked dependencies, platform type budgets, package coverage floors and administrator-enforced checks (issues #404/#401/#402/#399, v1.29.6, [PR #422](https://github.com/cofade/open-garden-planner/pull/422)) | :white_check_mark: |
+
+---
+
+## CI and release hardening package (#404, #401, #402, #399)
+
+**Complete, 2026-10-09; released as v1.29.6 via [PR #422](https://github.com/cofade/open-garden-planner/pull/422).** No application behavior change.
+Native uv dependency lock and checked PEP 751 export; clean locked Linux/Windows Python 3.11
+per-file type allowances; measured package line floors and branch reporting; reviewed
+administrator-enforced required checks and normal merges. Coverage is initially not required
+by branch protection. The protection payload and read-only verifier are implemented; live
+master enforcement was activated and read back before the normal approved merge.
+Temporary-branch enforcement passed in PR #420
+(failing head refused; corrected green head merged normally; temporary branches removed).
+
+Final local validation: Windows 7,657 passed / 21 skipped; Linux 7,642 passed / 36 skipped.
+Coverage: 39,883/52,841 lines (75.5%) and 9,099/15,490 branches (58.7%); non-UI 79.5% /
+67.3%. Both type gates pass at 1,966 errors (Linux 137 files, Windows 136). Locked Windows
+PyInstaller build, eight-second startup and subsystem self-test passed. The frozen build
+opened the benchmark plan and exported validated PDF, DXF and CSV files. Owner testing
+confirmed the frozen build and existing 3D behavior. The protected normal merge and matching
+CI release succeeded. One Windows run reported an existing Agent API port-8765 collision
+warning; all tests passed. All nine checks passed on the approved head in both push and PR
+workflows. CI reports and release artifacts are recorded in the implementing PR and release.
+
+Finalization preserves one invocation: approved feature merge, matching successful CI release,
+automatic independently reviewed version-sync chore PR, wiki push and cleanup. No second
+manual-test confirmation is required for that mechanical PR. See ADR-050 and deployment docs.
+
+| Issue | Delivery scope | Status |
+|---|---|---|
+| #404 | Seeded universal lock, packaging/backend group, shared environment setup | Completed in v1.29.6, PR #422 |
+| #401 | Locked strict mypy with Linux/Windows per-file allowances and corrected gate docs | Completed in v1.29.6, PR #422 |
+| #402 | Fresh Linux package line floors, separate branch report, explicit package inventory | Completed in v1.29.6, PR #422 |
+| #399 | Reviewed protection payload and protected/resumable finalization | Completed in v1.29.6; master enforcement verified before merge |
 
 ---
 

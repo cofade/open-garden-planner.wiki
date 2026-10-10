@@ -25,7 +25,7 @@ The overview, infrastructure table, and Phase 17 section below come directly fro
 | **14** | **v1.24.5 – v1.24.12** | **✅ Complete** ([epic #255](https://github.com/cofade/open-garden-planner/issues/255); no v2.0 bump — see the Phase 14 section) | **3D Visualization & Sun/Shade** |
 | **15** | **v1.25.0 – v1.27.0** | **✅ Complete** (Packages 1–3; epic [#284](https://github.com/cofade/open-garden-planner/issues/284)) | **Visual Refresh** |
 | 16 | — | Future | Platform & Community |
-| 17 | — | In progress (L0 ✅ **GO** — ADR-048, 2026-10-05; L1 next; epic [#383](https://github.com/cofade/open-garden-planner/issues/383)) | Living Garden 3D |
+| 17 | — | In progress (L0 ✅ **GO** — ADR-048, 2026-10-05; L1.0 ✅ v1.29.10, L1.1 next; epic [#383](https://github.com/cofade/open-garden-planner/issues/383)) | Living Garden 3D |
 
 ## Dev Infrastructure
 
@@ -117,22 +117,46 @@ Planned areas include plugins, shared templates, irrigation planning, advanced c
 and cross-platform packaging. These capabilities are not shipped.
 The community documentation in this wiki does not mark Phase 16 complete.
 
-## Phase 17: Living Garden 3D (epic [#383](https://github.com/cofade/open-garden-planner/issues/383)) — L0 complete (GO)
+## Phase 17: Living Garden 3D (epic [#383](https://github.com/cofade/open-garden-planner/issues/383)) — L0 complete (GO), L1 in progress
 
-**Current product**: the shipped 3D view still uses **Qt 3D**. The Qt Quick 3D implementation remains a dormant `--spike-q3d` spike until L1 delivers the production replacement. L0 is complete with a GO, not a shipped renderer switch.
+**Current product**: the shipped 3D view still uses **Qt 3D**. The Qt Quick 3D implementation remains a dormant `--spike-q3d` spike until L1 delivers the production replacement. L0 is complete with a GO, and L1.0 (one simulation clock) shipped in v1.29.10 — neither is a shipped renderer switch; that is L1.9.
 
 **Goal**: make the 3D mode the reason to open the app — *Lush Cinematic* look, experience + analyze (editing stays in 2D, 3D only selects), 100 % procedural models, and **truth before beauty** (heights, spreads, sun, shadows, date and north gated against the data). Owner decisions 2026-10-03. Renderer: Qt Quick 3D replacing the deprecated Qt 3D, decided by the ADR-048 GO/NO-GO spike. Every 3D-visible change goes `ogp-3d-creator` → `ogp-3d-reviewer` → `senior-reviewer` (skills `ogp-lush-cinematic`, `ogp-3d-renderer`).
 
 | Status | Package | Description | Issue |
 | ------ | ------- | ----------- | ----- |
 | ✅ | L0 | **Proof of Beauty** — ADR-048 criteria committed before measuring; deterministic bench plans; dormant `--spike-q3d` renderer with sky, soft shadows, procedural trees/plants/roofs/fences; measurements M1–M12 in the container and the frozen Windows exe; Beauty Board; agents + skills. **GO 2026-10-05 (owner GPU run in ADR-048 entry 19); evidence tooling deleted.** | [#384](https://github.com/cofade/open-garden-planner/issues/384) |
-| 📋 | L1 | **New engine, new light** — sim clock, scene contract v2, engine package, Plan/3D/Split workspace without camera resets, sky + presets, ground bake, built world v0, plant v0, selection sync + walk collision, default flip, Qt 3D removal | [#385](https://github.com/cofade/open-garden-planner/issues/385) |
+| 🔄 | L1 | **New engine, new light** — sim clock, scene contract v2, engine package, Plan/3D/Split workspace without camera resets, sky + presets, ground bake, built world v0, plant v0, selection sync + walk collision, default flip, Qt 3D removal. **L1.0 ✅ sim clock shipped v1.29.10 ([PR #429](https://github.com/cofade/open-garden-planner/pull/429))** — see below; L1.1 next | [#385](https://github.com/cofade/open-garden-planner/issues/385) |
 | 📋 | L2 | **Analyze in 3D** — shadow and sun-hours drapes, sun path + day sweep, info card + growth jump, cutaway | [#386](https://github.com/cofade/open-garden-planner/issues/386) |
 | 📋 | L3 | **Plant Forge** — procedural species models from the sprite recipes, LODs, phenology | [#387](https://github.com/cofade/open-garden-planner/issues/387) |
 | 📋 | L4 | **Built world complete** — roof styles, paths, glass, 24 object builders, water and lawn | [#388](https://github.com/cofade/open-garden-planner/issues/388) |
 | 📋 | L5 | **Living garden** — year/day playback, weather, particles, wind (needs [#315](https://github.com/cofade/open-garden-planner/issues/315)) | [#389](https://github.com/cofade/open-garden-planner/issues/389) |
 | 📋 | L6 | **Director's cut** — photo mode, camera tours, `render_3d_view` MCP tool | [#390](https://github.com/cofade/open-garden-planner/issues/390) |
 | 📋 | L7 | *(optional)* **Sky 6.12** — Qt 6.12 LTS pins, `SkyMaterial` atmosphere and clouds | [#391](https://github.com/cofade/open-garden-planner/issues/391) |
+
+### L1.0 acceptance highlights — one sim clock (#385, ADR-053) — **shipped v1.29.10, [PR #429](https://github.com/cofade/open-garden-planner/pull/429)**
+
+- **One moment for the whole app.** `core/sim_clock.SimClock` (Qt-free) is owned by `GardenPlannerApp`. The sun toolbar is a view of it (it writes edits and mirrors the clock back silently). The shadow overlay reads it (`utc` for the sun, `plan_date` for growth), and the heatmap request and the 3D view read it too. It is not persisted, and every session starts at "now" (FR-SUN-04).
+- **Gate: a time change never fires `date_changed`.** It holds by construction on the product's path: the toolbar hands the clock its naive wall reading, which is stored as given, never derived from an instant. It is swept over every minute of an ordinary day and of both DST days, and through the real toolbar on America/Nuuk's pre-midnight-gap day (every slider value plus Animate ticks). The sun and heatmap suites stay green; four app-glue tests in three files now pass local wall times, and the toolbar's `datetime_changed` now carries the wall reading (one toolbar test renamed).
+- **Fixes found on the way** (§11.4.7):
+  - shadows and 3D grew plants for the instant's UTC date, while the heatmap used the local date;
+  - a date change while the heatmap computed, or after the worker returned with its result still queued, let the old day's map paint (and a second launch in that queued window could abort the process — unreachable from the busy button, now refused);
+  - the date picker allowed years that Windows' system-zone conversion cannot handle (now 1971–2999).
+- No `.ogp` change and no new UI strings. The plan for the other ten stories is outlined in the #385 issue table; each ships as its own branch and draft PR.
+
+### L1.0 docs updated on completion
+
+| Document | Section |
+|----------|---------|
+| `docs/09-architecture-decisions/` | ADR-053 (new); ADR-037 growth addendum revision + inline supersession marker on its time-control paragraph; ADR-048 stale ADR-049 pointer |
+| `.claude/skills/` + `.agents/skills/` | `ogp-architecture-contract` invariant 10 (Qt-free list, Channel rule); `ogp-3d-sunshade-campaign` (sim time not persisted, ADR-053 pointer); `application.py` citation lines in `ogp-architecture-contract`, `ogp-config-and-flags`, `ogp-research-frontier` |
+| `docs/functional-requirements.md` | FR-SUN-04, FR-SUN-05, FR-SUN-06, FR-SUN-08 |
+| `docs/08-crosscutting-concepts/` | §8.20 "One simulation clock" |
+| `docs/05-building-block-view/` | `core/sim_clock.py` |
+| `docs/06-runtime-view/` | §6.8 Sim clock fan-out |
+| `docs/11-risks-and-technical-debt/` | §11.4.7 |
+| `docs/12-glossary/` | Plan date, Sim clock |
+| `CLAUDE.md` / `AGENTS.md` | Phase 17 pickup note |
 
 ## Recent hardening
 

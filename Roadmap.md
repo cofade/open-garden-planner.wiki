@@ -34,13 +34,14 @@ These improvements apply across the project.
 | Status | ID   | Description            | Notes                                                         |
 |--------|------|------------------------|---------------------------------------------------------------|
 | ✅     | DI-1 | SAST pipeline (Bandit) | HIGH-severity scan in CI; `bandit>=1.7.0` added as dev dep   |
-| 🔄     | DI-2 | Repository audit 2026-10 | Historical snapshot preserved; [current reconciliation and packages A1–A13](https://github.com/cofade/open-garden-planner/blob/master/docs/11-risks-and-technical-debt/audits/2026-10/audit-2026-10-reconciliation.md) account for 73 P2/P3 findings; all 15 original standalone P0/P1 remediations are complete after #406 in v1.30.2 (PR #477); **A1 (#453), A2 (#454) and A5 (#457) shipped in PRs #487, #490 and #489** — see the delivery-state sections in the reconciliation; epic #392 remains open |
+| ✅     | DI-2 | Repository audit 2026-10 | Historical snapshot preserved; [current reconciliation and packages A1–A13](https://github.com/cofade/open-garden-planner/blob/master/docs/11-risks-and-technical-debt/audits/2026-10/audit-2026-10-reconciliation.md) account for 73 P2/P3 findings; all 15 original standalone P0/P1 remediations are complete after #406 in v1.30.2 (PR #477); **A1 (#453), A2 (#454) and A5 (#457) shipped in PRs #487, #490 and #489; the remaining A4/A6/A7/A9/A12/A13 completed in v1.34.5 (PR #640)** — epic #392 closed |
 | ✅     | DI-3 | i18n blind-spot hardening | Unique `TRANSLATIONS` keys + shared `active_language()` + full-tree ruff; issues #393/#408/#410; v1.29.2 (PR #411); §11.4, ADR-045 addendum |
 | ✅     | DI-4 | Serialization & Data Integrity Hardening | Free-text annotations (`TextItem`) in `.ogp` + roundtrip matrix tests (#394), clipboard serializer unification (#400), background image placeholder & UUID deduplication (#397), atomic two-phase plan loading & autosave safety (#403); v1.29.4 (PR #412); §11.3, §11.4 |
 | ✅     | DI-5 | CI and release hardening | Locked dependencies, platform type budgets, package coverage floors, and administrator-enforced checks; issues #404/#401/#402/#399; v1.29.6 (PR #422); ADR-050 |
 | ✅     | DI-6 | Wiki sources and community policies | Repository-owned wiki sources, offline rendering/checks, and community policies; ADR-051; manual publication is tracked in issue #417 |
 
-The repository audit remains open under [#392](https://github.com/cofade/open-garden-planner/issues/392).
+The repository audit is complete: the remaining packages A4/A6/A7/A9/A12/A13
+shipped in v1.34.5 (PR #640).
 The [living debt register](https://github.com/cofade/open-garden-planner/blob/master/docs/11-risks-and-technical-debt/README.md)
 records individual outcomes. The dated audit snapshot preserves the original findings.
 The [current reconciliation and package map](https://github.com/cofade/open-garden-planner/blob/master/docs/11-risks-and-technical-debt/audits/2026-10/audit-2026-10-reconciliation.md)
@@ -450,3 +451,17 @@ dropdown icons (#643), self-test crash diagnostics that survive the fatal callba
 rounded painted outline (#605), shipped in
 [v1.34.6](https://github.com/cofade/open-garden-planner/releases/tag/v1.34.6)
 via [PR #645](https://github.com/cofade/open-garden-planner/pull/645).
+
+The 3D visual and engine hardening package (#535, #576, #578, #582, #589, #615, #619)
+shipped in v1.34.7 via [PR #647](https://github.com/cofade/open-garden-planner/pull/647):
+software-adapter detection, screen-constant sun-path arcs with the near-half fade,
+the lower ground slope clamp, the interior floor and bed plants under Cutaway, and the
+Cutaway shader pre-warm.
+
+Canvas pinch-to-zoom and two-finger pan (#321), the bridge search priced at what it
+costs (#451), and the default 3D workspace's close/compatibility rows in the render
+tier (#540) shipped in
+[v1.34.8](https://github.com/cofade/open-garden-planner/releases/tag/v1.34.8)
+via [PR #650](https://github.com/cofade/open-garden-planner/pull/650). The touch path
+was accepted on its automated evidence (no physical touch device was available); the
+hardware checklist is in the PR.

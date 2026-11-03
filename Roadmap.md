@@ -25,7 +25,7 @@ The overview, infrastructure table, and Phase 17 section below come directly fro
 | **14** | **v1.24.5 – v1.24.12** | **✅ Complete** ([epic #255](https://github.com/cofade/open-garden-planner/issues/255); no v2.0 bump — see the Phase 14 section) | **3D Visualization & Sun/Shade** |
 | **15** | **v1.25.0 – v1.27.0** | **✅ Complete** (Packages 1–3; epic [#284](https://github.com/cofade/open-garden-planner/issues/284)) | **Visual Refresh** |
 | 16 | — | Future | Platform & Community |
-| 17 | — | In progress (L0 ✅ **GO** — ADR-048, 2026-10-05; L1 ✅ v1.29.10 + v1.30.14, L2 ✅ v1.31.0, L3 ✅ v1.32.0, L4 ✅ v1.34.0, L5 ✅ v1.35.0; epic [#383](https://github.com/cofade/open-garden-planner/issues/383)) | Living Garden 3D |
+| 17 | — | In progress (L0 ✅ **GO** — ADR-048, 2026-10-05; L1 ✅ v1.29.10 + v1.30.14, L2 ✅ v1.31.0, L3 ✅ v1.32.0, L4 ✅ v1.34.0, L5 ✅ v1.35.0, L7 ✅ v1.36.0; epic [#383](https://github.com/cofade/open-garden-planner/issues/383)) | Living Garden 3D |
 
 ## Dev Infrastructure
 
@@ -134,7 +134,7 @@ Planned areas include plugins, shared templates, irrigation planning, advanced c
 and cross-platform packaging. These capabilities are not shipped.
 The community documentation in this wiki does not mark Phase 16 complete.
 
-## Phase 17: Living Garden 3D (epic [#383](https://github.com/cofade/open-garden-planner/issues/383)) — L0 complete (GO), L1–L5 complete
+## Phase 17: Living Garden 3D (epic [#383](https://github.com/cofade/open-garden-planner/issues/383)) — L0 complete (GO), L1–L5 and L7 complete
 
 **Current product (since v1.30.14, [PR #484](https://github.com/cofade/open-garden-planner/pull/484))**: the 3D view is the Qt Quick 3D workspace in the main window — View → "3D View" shows it beside the plan (Plan / 3D / Split, Alt+1 / 2 / 3); it follows every edit, casts shadow-map shadows checked against the 2D ones, selects in both directions and walks with collision. The Qt 3D viewer window of US-E6 / E7, unreachable since L1.9, was deleted in L1.10 with its two `PyQt6-3D*` pins, the pre-L1.1 scene module and the L0 spike (its values frozen in `tests/data/l0_spike_reference.json`). The workspace also paints the plan's flat surfaces onto its ground (L1.5). What FR-SUN-06 / 07 / 08 promised and what the new view does is §8.29.9's parity table; the owner shipped the default with #532 open (ADR-060 addendum D5). v1.30.13 was the last release with the Qt 3D window. L0 is complete with a GO; L1.0 (one simulation clock) shipped in v1.29.10 and L1.1–L1.10 in v1.30.14.
 
@@ -149,7 +149,7 @@ The community documentation in this wiki does not mark Phase 16 complete.
 | ✅ | L4 | **Built world complete** — roof styles, paths, glass, 24 object builders, water and lawn. **✅ shipped v1.34.0 ([PR #613](https://github.com/cofade/open-garden-planner/pull/613)) after owner acceptance (ADR-065, FR-3D-BUILT-01 … 08)** — see below | [#388](https://github.com/cofade/open-garden-planner/issues/388) |
 | ✅ | L5 | **Living garden** — year/day playback through the SimClock, moods, weather presets as a look, shader particles (rain, snow, leaves, butterflies, fireflies) on the wind's clock, Today's Weather, Garden Light / String Lights. **✅ shipped v1.35.0 ([PR #699](https://github.com/cofade/open-garden-planner/pull/699)) after owner acceptance (ADR-070, FR-3D-LIVE-01 … 09)** — see below | [#389](https://github.com/cofade/open-garden-planner/issues/389) |
 | 📋 | L6 | **Director's cut** — photo mode, camera tours, `render_3d_view` MCP tool | [#390](https://github.com/cofade/open-garden-planner/issues/390) |
-| 📋 | L7 | *(optional)* **Sky 6.12** — Qt 6.12 LTS pins, `SkyMaterial` atmosphere and clouds | [#391](https://github.com/cofade/open-garden-planner/issues/391) |
+| ✅ | L7 | *(optional)* **Sky 6.12** — Qt 6.12 LTS pins, `SkyMaterial` atmosphere and clouds. **Shipped in v1.36.0 ([PR #721](https://github.com/cofade/open-garden-planner/pull/721)) after owner acceptance (ADR-048 addendum L7, FR-3D-LOOK-08)** — see below | [#391](https://github.com/cofade/open-garden-planner/issues/391) |
 
 ### 3D performance and stability (Slice A) — **#452 shipped in v1.34.11 ([PR #676](https://github.com/cofade/open-garden-planner/pull/676)), 2026-11-01**
 
@@ -188,6 +188,18 @@ elease.yml, documented ADR-050 version derivation evaluation addendum, and enfor
 - **#583:** Split ui/view3d/workspace.py from 2,381 to 1,861 lines by extracting selection, walk, analysis, wipe, and legend coordinators with typed protocols (EngineHost, EngineSink, ShadowsSource, HeatmapSource, SunHoursSource).
 - **#580:** Expanded info card body line budget (BODY_LINES = 8) to keep all fact rows (including harvest window) visible without vertical clipping at the narrowest 455 px split pane width.
 - **#577:** De-scoped for dedicated geometry research; preserved clean ground drape depth occlusion.
+
+### L7 acceptance highlights — Sky 6.12 (#391, ADR-048 addendum L7) — **shipped v1.36.0, PR #721**
+
+| Criterion (#391) | Delivered | Evidence |
+|---|---|---|
+| Move all Qt pins together to 6.12 LTS | `PyQt6` / `PyQt6-Qt6` 6.12.0; `PyQt6-WebEngine` 6.140.0 had to move too (6.10 fails to import next to 6.12; ADR-038's scope note corrected); QtPdf now `PyQt6-Pdf` (dev) | lock gate, governance test, frozen smoke + `--selftest`, PF-CI-17 |
+| `SkyMaterial` + a port of Qt's AdvancedSky (Hillaire atmosphere, volumetric clouds), BSD-3 (shaders: MIT), credited after a per-file licence check | opt-in sky model (Preferences → 3D View → Sky); shader ported, its two look-up tables and the cloud noise computed in numpy and handed over as texture data (a `SkyMaterial` draws white until every texture exists, PF-E3D-14); per-file check (`qml/PROVENANCE.md`): `atmosphere.frag` and the LUT port `atmosphere_lut.py` MIT with the app's parts GPL-3.0-or-later, `AtmosphereSky.qml` and the cloud noise BSD-3-Clause | `qml/PROVENANCE.md`, `qml/LICENSE-qt-skymaterial.txt`, `test_scene3d_cloud_noise.py` (voxels vs the C++ recipe) |
+| Cloud cover from the weather preset (L5.2) | the weather's cloud is the clouds' cover; a new **Partly cloudy** weather (cover 0.4, also from the forecast's code 2) shows scattered clouds, which no L5 preset produced (owner's manual test) | ADR-048 addendum L7's revision, ADR-070 addendum L7, `test_scene3d_weather.py` |
+| (owner's manual test) the atmosphere must not crash the app | Qt 6.12.0's sky-material light cube crashed natively; the atmosphere now only draws the sky on screen and the painted sky lights the garden under both models | PF-E3D-17, `test_quick3d_qml.py`, `test_quick3d_host.py` (`TestSky`) |
+| Re-run the sky probe (`sky_ok`) and the shadow IoU gates after the upgrade | both skies, every board gate; the sun mapping derived from the shaders and measured, not assumed | `test_view3d_looks_render.py` (board parametrized by sky model) |
+
+Also from the bump: the 3D wind follows the operating system's "reduce motion" (FR-3D-LOOK-04), the selection witness honours 6.12's cull-aware pick (PF-E3D-13), QTBUG-151940 re-checked (still leaking; known limit 11). Pre-existing and filed: #714 (the distant-horizon gate fails on `master` too).
 
 ### L5 acceptance highlights — Living garden (#389, ADR-070) — **shipped v1.35.0, PR #699**
 

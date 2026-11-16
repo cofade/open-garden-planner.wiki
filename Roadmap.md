@@ -2,6 +2,7 @@
 
 This page summarises the [canonical roadmap](https://github.com/cofade/open-garden-planner/blob/master/docs/roadmap.md).
 That document owns current work and delivery status. GitHub issues own the current work list.
+The canonical Current work table includes the 2D canvas performance and precision follow-ups.
 The overview, infrastructure table, and Phase 17 status below come directly from that document.
 
 ## Overview
@@ -71,3 +72,7 @@ Since L1, the 3D view is the Qt Quick 3D workspace in the main window (Plan / 3D
 
 The canonical roadmap's "Current work" section lists the active themes and links to the
 open issues. No roadmap phase is active.
+
+The canvas repaint and sun-diagnostic package shipped in
+[v1.40.4](https://github.com/cofade/open-garden-planner/releases/tag/v1.40.4).
+Remaining canvas follow-ups stay in the canonical Current work table.

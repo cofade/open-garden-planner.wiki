@@ -73,6 +73,4 @@ Since L1, the 3D view is the Qt Quick 3D workspace in the main window (Plan / 3D
 The canonical roadmap's "Current work" section lists the active themes and links to the
 open issues. No roadmap phase is active.
 
-The canvas repaint and sun-diagnostic package shipped in
-[v1.40.4](https://github.com/cofade/open-garden-planner/releases/tag/v1.40.4).
-Remaining canvas follow-ups stay in the canonical Current work table.
+Current release: [v1.40.5](https://github.com/cofade/open-garden-planner/releases/tag/v1.40.5).

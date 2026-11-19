@@ -3,6 +3,7 @@
 Open Garden Planner is a free desktop application for precision garden planning.
 It combines a 2D canvas, plant records, garden tasks, exports, and a 3D view.
 Choose metric or imperial lengths and areas, and litres or US quarts and gallons for container volumes.
+Browse plant categories with name and trait filters and scroll through the results.
 
 ## Start here
 
@@ -16,7 +17,7 @@ Choose metric or imperial lengths and areas, and litres or US quarts and gallons
 
 ## Current status
 
-Latest release: [v1.40.9](https://github.com/cofade/open-garden-planner/releases/latest).
+Latest release: [v1.40.10](https://github.com/cofade/open-garden-planner/releases/latest).
 Phases 1–15 and Phase 17 are complete. Phase 16, Platform & Community, is future work.
 
 The [canonical roadmap](https://github.com/cofade/open-garden-planner/blob/master/docs/roadmap.md)

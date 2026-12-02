@@ -72,4 +72,4 @@ Since L1, the 3D view is the Qt Quick 3D workspace in the main window (Plan / 3D
 The canonical roadmap's "Current work" section lists the active themes and links to the
 open issues. No roadmap phase is active.
 
-Current release: [v1.48.2](https://github.com/cofade/open-garden-planner/releases/tag/v1.48.2).
+Current release: [v1.48.4](https://github.com/cofade/open-garden-planner/releases/tag/v1.48.4).
